@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moraes Massagens e Estética</title>
+<meta name="description" content="Massagens terapêuticas e depilação no Rio de Janeiro. Agende online com a profissional, o dia e o horário que preferir.">
+<meta property="og:title" content="Moraes Massagens e Estética"><meta property="og:image" content="logo.png">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Jost:wght@400;500;600&family=Kalam:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedora e profissional — clínica de terapias corporais
+   IDEA: o cartão de agendamento do espaço, na identidade do logo Moraes
+   PICTURE: as próprias terapeutas em fotos grandes + o fluxo de agendamento funcionando
+   COLOUR and TYPE: preto, vermelho e branco do logo; Montserrat 800 + Kalam (manuscrita) + Jost
+   LAYOUT: abas no topo (Cliente / Terapeuta / Administração), cards recolhíveis ▼ */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3f2,#0b0a0a);--card:light-dark(#ffffff,#171414);--ink:light-dark(#151212,#f5f1f0);--mut:light-dark(#655b59,#b0a5a3);--gold:#e8261a;--gold2:light-dark(#c4160c,#ff6a5c);--line:light-dark(#e7dedc,#352d2c);--ok:#2f8f5b;--warn:#b5651d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0;letter-spacing:-.01em}
+.script{font-family:Kalam,cursive;color:var(--gold2);font-size:20px}
+header{background:#000;color:#fff;padding:18px max(5vw,16px) 0}
+.brand{display:flex;align-items:center;gap:12px}
+.brand{justify-content:space-between;flex-wrap:wrap}.brand img{height:58px;width:auto;display:block}
+.tel{color:#fff;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid #e8261a;border-radius:999px;padding:8px 14px;white-space:nowrap}
+nav{display:flex;gap:4px;margin-top:14px;overflow-x:auto}
+nav a{flex:none;color:#cfc6c4;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:500}
+nav a.on{background:var(--bg);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:20px max(4vw,14px) 60px}
+.view{display:none}.view.on{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:22px}
+.hero h2{font-size:clamp(32px,5vw,48px);text-wrap:balance}.hero p{color:var(--mut);max-width:44ch}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pair img{aspect-ratio:4/5!important}
+.pair img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--gold);color:#fff;font:600 16px Jost,sans-serif;cursor:pointer}
+a.btn{text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+details{background:var(--card);border:1.5px solid var(--gold);border-radius:16px;margin:0 0 12px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:17px;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▼";color:var(--gold2);font-size:13px;transition:transform .2s}
+details[open] summary::after{transform:rotate(180deg)}
+.in{padding:0 18px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.opt{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--card);cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
+.opt.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.opt b{display:block;font-size:16px}.opt span{color:var(--mut);font-size:14px}
+.price{white-space:nowrap;font-weight:600;color:var(--gold2)}
+.grp{grid-column:1/-1;font-size:18px;margin:8px 0 0;color:var(--gold2)}
+.regbox{grid-column:1/-1;border:1.5px solid var(--gold);border-radius:14px;padding:12px}
+.met{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.met .opt{text-align:center}
+.regs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.regs .opt{padding:10px}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px;margin-top:14px}.chk input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--gold)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.regbox .row{display:flex;justify-content:space-between;font-size:17px}
+.ter{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.ter img{width:96px;height:120px;object-fit:cover;border-radius:12px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.days .opt{flex:none;width:76px;text-align:center;padding:10px 6px}
+.hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:12px}
+.hours .opt{text-align:center;padding:10px}.hours .opt:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:16px Jost,sans-serif;background:var(--card);color:var(--ink)}
+.sum{background:#000;color:#f5f1f0;border-radius:16px;padding:16px;margin-top:14px}
+.sum .row{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.pix{font-family:ui-monospace,monospace;font-size:13px;background:#241e1e;padding:10px;border-radius:10px;overflow-wrap:anywhere;margin:10px 0}
+.wa{background:#e7f6ea;color:#14301c;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:15px;white-space:pre-line;max-width:420px}
+:root[data-theme=dark] .wa{background:#1d3324;color:#dff3e4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .wa{background:#1d3324;color:#dff3e4}}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;font-weight:600}
+.tag.ok{background:#dff1e6;color:#1f6a41}.tag.wait{background:#fbead7;color:#8a4a12}.tag.no{background:#f7dcdc;color:#8a1f1f}
+.rule{border-left:3px solid var(--gold);padding:8px 12px;background:var(--bg);border-radius:0 10px 10px 0;font-size:15px}
+.note{font-size:13px;color:var(--mut);margin-top:6px}.note a{color:var(--gold2)}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px}
+.item img{width:72px;height:90px;object-fit:cover;border-radius:10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:#000;color:#fff;padding:12px 18px;border-radius:12px;transition:transform .3s;z-index:9;max-width:92vw}
+.toast.on{transform:translateX(-50%) translateY(0)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1 style="margin:0"><img src="logo.png" alt="Moraes Massagens e estética"></h1>
+    <a class="tel" href="https://wa.me/5521999906594">WhatsApp (21) 99990-6594</a>
+  </div>
+  <nav>
+    <a href="#inicio" data-v="inicio">Agendar</a>
+  </nav>
+</header>
+
+<main>
+<!-- ===== CLIENTE ===== -->
+<section class="view" id="v-inicio">
+  <div class="hero">
+    <div>
+      <div class="script">Moraes Massagens e estética</div>
+      <h2>Seu momento de cuidado, com hora marcada</h2>
+      <p>Escolha a terapia, a profissional, o dia e o horário. Pague o sinal pelo Pix e receba a confirmação no WhatsApp.</p>
+      <div class="acts"><a class="btn" href="#agendar" id="goAg">Agendar agora</a><a class="btn ghost" href="https://wa.me/5521999906594">Falar no WhatsApp</a></div>
+      <p class="note">Todos os dias, das 8h às 22h · Av. Evandro Lins e Silva, 840 · Rio de Janeiro · <a href="https://www.google.com/maps/search/?api=1&query=Avenida+Evandro+Lins+e+Silva+840+22631-470">ver no mapa</a><br>Telefone e WhatsApp: (21) 99990-6594</p>
+    </div>
+    <div class="pair" id="heroPics"></div>
+  </div>
+
+  <div id="agendar"></div>
+  <details open id="d1"><summary>1. Escolha a terapia <span class="note" id="s1"></span></summary><div class="in"><div class="grid" id="servs"></div></div></details>
+  <details id="d2"><summary>2. Escolha a terapeuta <span class="note" id="s2"></span></summary><div class="in"><div class="grid" id="ters"></div></div></details>
+  <details id="d3"><summary>3. Dia e horário <span class="note" id="s3"></span></summary><div class="in"><div class="days" id="days"></div><div class="hours" id="hours"></div></div></details>
+  <details id="d4"><summary>4. Seus dados e pagamento</summary><div class="in">
+    <label for="nome">Nome</label><input id="nome" autocomplete="name">
+    <label for="zap">WhatsApp</label><input id="zap" inputmode="tel" placeholder="(21) 9 0000-0000">
+    <label for="pg">Forma de pagamento</label>
+    <select id="pg"><option value="sinal">Sinal de 30% pelo Pix (restante no atendimento)</option><option value="total">Valor total pelo Pix</option></select>
+    <div class="sum" id="resumo"></div>
+  </div></details>
+  <details id="d5"><summary>Clube Moraes (assinatura)</summary><div class="in">
+    <p>Plano mensal com 2 sessões, prioridade na agenda e aviso no WhatsApp quando abrirem horários novos.</p>
+    <div class="grid" id="planos"></div>
+  </div></details>
+  <p class="note">Moraes Massagens e estética · Av. Evandro Lins e Silva, 840 · CEP 22631-470 · Rio de Janeiro<br>Aberto todos os dias, das 8h às 22h · Telefone e WhatsApp (21) 99990-6594</p>
+  
+</section>
+
+<!-- ===== TERAPEUTA ===== -->
+<section class="view" id="v-terapeuta">
+  <h2 style="font-size:34px;margin-bottom:12px">Área da terapeuta</h2>
+  <label for="quem">Entrar como</label><select id="quem"></select>
+  <div style="height:14px"></div>
+  <details open><summary>Minha foto do perfil</summary><div class="in">
+    <div class="ter" id="minhaFoto"></div>
+    <div class="rule" style="margin-top:12px">Fotos aceitas: uniforme ou jaleco, no ambiente da clínica, enquadradas do rosto ao busto ou em ação na maca. Não são aceitas fotos de roupa de banho, lingerie ou poses sensuais. Toda foto nova passa pela aprovação da administração antes de aparecer no site.</div>
+    <label for="nova">Enviar nova foto</label><input type="file" id="nova" accept="image/*">
+  </div></details>
+  <details open><summary>Minha agenda de hoje e amanhã</summary><div class="in"><div class="list" id="minhaAgenda"></div></div></details>
+  <details><summary>Bloquear horário (folga ou compromisso)</summary><div class="in">
+    <label for="bDia">Dia</label><select id="bDia"></select>
+    <label for="bHora">Horário</label><select id="bHora"></select>
+    <div class="acts"><button class="btn sm" id="bloq">Bloquear horário</button></div>
+  </div></details>
+</section>
+
+<!-- ===== ADMIN ===== -->
+<section class="view" id="v-admin">
+  <h2 style="font-size:34px;margin-bottom:12px">Administração</h2>
+  <details open><summary>Fotos aguardando aprovação <span class="tag wait" id="nFotos">0</span></summary><div class="in"><div class="list" id="fila"></div></div></details>
+  <details open><summary>Agendamentos</summary><div class="in"><div class="list" id="ags"></div></div></details>
+  <details open><summary>Profissionais <span class="tag ok" id="nProfs"></span></summary><div class="in"><div class="list" id="profs"></div></div></details>
+  <details id="dNova"><summary>+ Adicionar profissional</summary><div class="in">
+    <label for="npNome">Nome que aparece no site</label><input id="npNome" placeholder="Ex.: Bianca">
+    <label for="npFoto">Foto (uniforme, no ambiente do espaço)</label><input type="file" id="npFoto" accept="image/*">
+    <div id="npPrev" style="margin-top:8px"></div>
+    <label>Serviços que ela faz</label><div class="regs" id="npServs"></div>
+    <label class="chk"><input type="checkbox" id="npTermo"> Recebi o termo de uso de imagem preenchido e autorizado por ela</label>
+    <div class="acts" style="margin-top:12px"><button class="btn" id="npSalvar" style="width:100%">Adicionar ao site</button></div>
+    <p class="note">Ela aparece na hora na vitrine e no agendamento, e ganha acesso à Área da terapeuta.</p>
+  </div></details>
+  <details><summary>Avisos automáticos no WhatsApp</summary><div class="in">
+    <p>Enviados pelo número do próprio espaço:</p>
+    <ul><li>Confirmação logo após o pagamento</li><li>Lembrete 1 dia antes e 1 hora antes</li><li>Aviso à terapeuta a cada novo agendamento</li><li>Assinantes: horários novos liberados e renovação do plano</li></ul>
+    <div class="wa" id="waEx"></div>
+  </div></details>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)};
+
+const servs=[
+ {id:"rel",n:"Relaxante muscular",d:"Manobras firmes e suaves com óleo aquecido para soltar a musculatura.",min:60,v:200},
+ {id:"bam",n:"Bambuterapia",d:"Bastões de bambu que deslizam e pressionam para aliviar tensões.",min:60,v:200},
+ {id:"ped",n:"Pedras vulcânicas",d:"Pedras aquecidas que relaxam a musculatura profunda.",min:60,v:200},
+ {id:"shi",n:"Shiatsu",d:"Pressão com os dedos em pontos de energia, técnica japonesa.",min:60,v:180},
+ {id:"des",n:"Desportiva",d:"Para quem treina: recuperação muscular e alívio de dores.",min:60,v:200},
+ {id:"mio",n:"Liberação miofascial",d:"Trabalha a fáscia para soltar pontos de dor e ganhar mobilidade.",min:60,v:200},
+ {id:"tan",n:"Massagem tântrica terapêutica",d:"Respiração, toque consciente e relaxamento profundo.",min:90,v:250},
+ {id:"dep",n:"Depilação",d:"Na cera ou na máquina, por região. Escolha uma ou mais.",min:0,v:40,dep:1}
+];
+const regs=[["Axilas",40],["Orelhas",40],["Nariz",40],["Nádegas",50],["Braços",60],["Costas",70],["Pernas",80],["Virilha simples",100],["Virilha completa",130]];
+const ters=[
+ {id:"t1",n:"Gaby",foto:"terapeuta1.jpg",esp:servs.map(x=>x.id),status:"ok"},
+ {id:"t2",n:"Ale",foto:"terapeuta2.jpg",esp:servs.map(x=>x.id),status:"ok"},
+ {id:"t3",n:"Luiza",foto:"terapeuta3.jpg",esp:servs.map(x=>x.id),status:"ok"},
+ {id:"t4",n:"Marcela",foto:"terapeuta4.jpg",esp:servs.map(x=>x.id),status:"ok"},
+ {id:"t5",n:"Júlia",foto:"terapeuta5.jpg",esp:servs.map(x=>x.id),status:"ok"}
+];
+const planos=[{n:"Clube Relax",d:"2 massagens por mês (relaxante, bambu, pedras, desportiva ou miofascial)",v:360},{n:"Clube Premium",d:"1 massagem à escolha + 1 tântrica terapêutica por mês",v:410}];
+const horas=["08:00","09:30","11:00","12:30","14:00","15:30","17:00","18:30","20:00"];
+const fila=[];
+const bloqueios=new Set();
+const ags=[];
+const hoje=new Date();
+const dias=[...Array(10)].map((_,i)=>{const d=new Date(hoje);d.setDate(d.getDate()+i);return d});
+const dk=d=>d.toISOString().slice(0,10);
+const dLabel=d=>d.toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit"});
+// horários ocupados de exemplo
+
+let st={s:null,t:null,dia:dk(dias[0]),h:null,reg:[],met:"cera"};
+function cur(){if(st.s!=="dep")return servs.find(x=>x.id===st.s);if(!st.reg.length)return null;
+ const v=st.reg.reduce((a,r)=>a+regs.find(x=>x[0]===r)[1],0);
+ return {id:"dep",n:`Depilação na ${st.met}: ${st.reg.join(", ")}`,v,min:Math.max(30,st.reg.length*15)}}
+
+function heroPics(){$("heroPics").innerHTML=ters.filter(t=>t.status==="ok").map(t=>`<img src="${esc(t.foto)}" alt="${esc(t.n)}">`).join("")}
+function rServs(){const m=servs.filter(x=>!x.dep),d=servs.find(x=>x.dep);
+ $("servs").innerHTML=`<h3 class="grp">Massagens</h3>`+m.map(s=>`<button class="opt ${st.s===s.id?"sel":""}" data-s="${s.id}"><b>${esc(s.n)}</b><span>${esc(s.d)}</span><br><span>${s.min} min · </span><span class="price">${brl(s.v)}</span></button>`).join("")+
+ `<h3 class="grp">Depilação</h3><button class="opt ${st.s==="dep"?"sel":""}" data-s="dep"><b>${esc(d.n)}</b><span>${esc(d.d)}</span><br><span class="price">a partir de ${brl(40)}</span></button>`+
+ (st.s==="dep"?`<div class="regbox"><div class="met"><button class="opt ${st.met==="cera"?"sel":""}" data-met="cera"><b>Na cera</b></button><button class="opt ${st.met==="máquina"?"sel":""}" data-met="máquina"><b>Na máquina</b></button></div>
+  <div class="regs">${regs.map(([r,v])=>`<button class="opt ${st.reg.includes(r)?"sel":""}" data-reg="${esc(r)}"><b>${st.reg.includes(r)?"✓ ":""}${esc(r)}</b><span class="price">${brl(v)}</span></button>`).join("")}</div>
+  <div class="row" style="margin-top:10px"><b>Total</b><b class="price">${brl(cur()?cur().v:0)}</b></div>
+  <button class="btn" data-depok="1" style="width:100%;margin-top:8px" ${st.reg.length?"":"disabled"}>${st.reg.length?"Continuar":"Toque nas regiões que você quer"}</button></div>`:"");
+ $("s1").textContent=cur()?cur().n:""}
+function rTers(){const l=ters.filter(t=>t.status==="ok"&&(!st.s||t.esp.includes(st.s)));
+ $("ters").innerHTML=l.map(t=>`<button class="opt ter ${st.t===t.id?"sel":""}" data-t="${t.id}"><img src="${esc(t.foto)}" alt=""><div><b>${esc(t.n)}</b><span>${t.esp.map(e=>esc(servs.find(s=>s.id===e).n)).join(" · ")}</span></div></button>`).join("");
+ $("s2").textContent=st.t?ters.find(x=>x.id===st.t).n:""}
+const ocupado=(t,dia,h)=>bloqueios.has(t+"|"+dia+"|"+h)||ags.some(a=>a.t===t&&a.dia===dia&&a.h===h);
+function rDias(){$("days").innerHTML=dias.map(d=>`<button class="opt ${st.dia===dk(d)?"sel":""}" data-d="${dk(d)}"><b>${d.getDate()}</b><span>${d.toLocaleDateString("pt-BR",{weekday:"short"})}</span></button>`).join("");
+ $("hours").innerHTML=st.t?`<p class="note" style="grid-column:1/-1;margin:0">Toque no horário que você quer:</p>`+horas.map(h=>`<button class="opt ${st.h===h?"sel":""}" data-h="${h}" ${ocupado(st.t,st.dia,h)?"disabled":""}>${h}</button>`).join(""):`<p class="note">Escolha a terapeuta para ver os horários livres.</p>`;
+ $("s3").textContent=st.h?`${dLabel(new Date(st.dia+"T12:00"))} às ${st.h}`:""}
+function rResumo(){const s=cur(),t=ters.find(x=>x.id===st.t);
+ if(!s||!t||!st.h){const falta=!s?["1","a terapia"]:!t?["2","a terapeuta"]:["3","o horário"];
+  $("resumo").innerHTML=`<div class="row"><span>1. Terapia</span><span>${s?esc(s.n):"falta escolher"}</span></div><div class="row"><span>2. Terapeuta</span><span>${t?esc(t.n):"falta escolher"}</span></div><div class="row"><span>3. Dia e horário</span><span>${st.h?st.h:(t?"falta tocar no horário":"falta escolher")}</span></div><div class="acts" style="margin-top:12px"><button class="btn" data-go="${falta[0]}">Escolher ${falta[1]}</button></div>`;return}
+ const pg=$("pg").value,val=pg==="sinal"?s.v*.3:s.v;
+ $("resumo").innerHTML=`<div class="row"><span>${esc(s.n)}</span><span class="price">${brl(s.v)}</span></div><div class="row"><span>Com</span><span>${esc(t.n)}</span></div><div class="row"><span>Quando</span><span>${dLabel(new Date(st.dia+"T12:00"))} às ${st.h}</span></div><div class="row"><b>A pagar agora</b><b class="price">${brl(val)}</b></div>`+
+ `<div class="acts" style="margin-top:12px"><button class="btn" id="confirma" style="width:100%">${pg==="link"?"Solicitar horário":"Solicitar horário e ir para o pagamento"}</button></div>`}
+function renderCli(){heroPics();rServs();rTers();rDias();rResumo()}
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.met){st.met=b.dataset.met;renderCli()}
+ else if(b.dataset.reg){const r=b.dataset.reg;st.reg=st.reg.includes(r)?st.reg.filter(x=>x!==r):[...st.reg,r];renderCli()}
+ else if(b.dataset.depok){$("d1").open=false;$("d2").open=true;$("d2").scrollIntoView({behavior:"smooth",block:"start"})}
+ else if(b.dataset.s==="dep"){st.s="dep";st.h=null;renderCli()}
+ else if(b.dataset.s){st.s=b.dataset.s;st.reg=[];if(st.t&&!ters.find(t=>t.id===st.t).esp.includes(st.s))st.t=null;st.h=null;renderCli();$("d1").open=false;$("d2").open=true;$("d2").scrollIntoView({behavior:"smooth",block:"start"})}
+ else if(b.dataset.t){st.t=b.dataset.t;st.h=null;renderCli();$("d2").open=false;$("d3").open=true}
+ else if(b.dataset.go){const d=$("d"+b.dataset.go);d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})}
+ else if(b.dataset.d){st.dia=b.dataset.d;st.h=null;renderCli();$("hours").scrollIntoView({behavior:"smooth",block:"center"});toast("Agora toque no horário")}
+ else if(b.dataset.h){st.h=b.dataset.h;renderCli();$("d3").open=false;$("d4").open=true;$("d4").scrollIntoView({behavior:"smooth",block:"start"})}
+ else if(b.id==="copia"){try{navigator.clipboard.writeText("42465448000120").then(()=>toast("Chave Pix copiada"),()=>toast("Copie a chave: 42.465.448/0001-20"))}catch(_){toast("Copie a chave: 42.465.448/0001-20")}}
+ else if(b.id==="confirma"){const nome=$("nome").value.trim(),zap=$("zap").value.trim();
+  if(!nome){toast("Preencha seu nome");$("nome").focus();return}
+  if(zap.replace(/\D/g,"").length<10){toast("Confira o WhatsApp com DDD");$("zap").focus();return}
+  const s=cur(),t=ters.find(x=>x.id===st.t);
+  ags.unshift({t:t.id,s:s.id,sn:s.n,dia:st.dia,h:st.h,nome,zap,pago:$("pg").value==="sinal"?"Sinal pago":$("pg").value==="link"?"Link enviado":"Pago"});
+  const pgv=$("pg").value,val=pgv==="sinal"?s.v*.3:s.v;
+  const txt=`Olá! Sou ${nome}. Agendei ${s.n} com ${t.n} em ${dLabel(new Date(st.dia+"T12:00"))} às ${st.h}. Segue o comprovante do Pix de ${brl(val)}.`;
+  const wa="https://wa.me/5521999906594?text="+encodeURIComponent(txt);
+  $("resumo").innerHTML=pgv==="link"
+   ?`<p><b>Horário reservado!</b> O link de pagamento por cartão chega no seu WhatsApp ${esc(zap)} em instantes.</p><div class="wa">${msgConf(nome,s,t,st.dia,st.h)}</div>`
+   :`<p><b>Pedido feito! Para garantir o horário, faça o Pix:</b></p>
+   <div class="row"><span>1. Copie a chave Pix (CNPJ)</span></div><div class="pix">42.465.448/0001-20</div><button class="btn sm ghost" id="copia" style="color:#fff">Copiar chave Pix</button>
+   <div class="row" style="margin-top:10px"><span>2. No app do seu banco, pague</span><b class="price">${brl(val)}</b></div>
+   <div class="row"><span>3. Envie o comprovante</span></div>
+   <a class="btn" style="width:100%;margin-top:6px" href="${wa}">Enviar comprovante no WhatsApp</a>
+   <p class="note" style="color:#cfc6c4">Assim que o comprovante chega, a Moraes confirma o horário pelo WhatsApp.</p>`;
+  st={s:null,t:null,dia:dk(dias[0]),h:null,reg:[],met:"cera"};rServs();rTers();rDias();renderAdm();renderTer();toast("Agendamento confirmado")}
+ else if(b.dataset.plano){const pl=planos[+b.dataset.plano];location.href="https://wa.me/5521999906594?text="+encodeURIComponent(`Olá! Quero assinar o ${pl.n} (${brl(pl.v)}/mês).`)}
+ else if(b.dataset.ap){const f=fila[+b.dataset.ap];const t=ters.find(x=>x.id===f.t);t.foto=f.url;fila.splice(+b.dataset.ap,1);renderAll();toast("Foto aprovada e publicada no site")}
+ else if(b.dataset.rec){fila.splice(+b.dataset.rec,1);renderAll();toast("Foto recusada. A terapeuta foi avisada com a regra de fotos")}
+ else if(b.dataset.npserv){const id=b.dataset.npserv;np.esp=np.esp.includes(id)?np.esp.filter(x=>x!==id):[...np.esp,id];renderAdm()}
+ else if(b.id==="npSalvar"){const n=$("npNome").value.trim();
+  if(!n){toast("Digite o nome dela");$("npNome").focus();return}
+  if(!np.foto){toast("Anexe a foto dela");return}
+  if(!np.esp.length){toast("Escolha pelo menos um serviço");return}
+  if(!$("npTermo").checked){toast("Só adicione depois de receber o termo de imagem");return}
+  ters.push({id:"t"+Date.now(),n,foto:np.foto,esp:[...np.esp],status:"ok"});
+  np={foto:null,esp:servs.map(x=>x.id)};$("npNome").value="";$("npFoto").value="";$("npTermo").checked=false;$("dNova").open=false;
+  refreshQuem();renderAll();toast(n+" foi adicionada ao site")}
+ else if(b.dataset.del){const t=ters.find(x=>x.id===b.dataset.del);
+  if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Toque de novo para remover "+t.n;return}
+  ters.splice(ters.indexOf(t),1);if(st.t===t.id)st.t=null;refreshQuem();renderAll();toast(t.n+" foi removida do site")}
+ else if(b.dataset.pause){const t=ters.find(x=>x.id===b.dataset.pause);t.status=t.status==="ok"?"off":"ok";renderAll()}
+ else if(b.id==="bloq"){bloqueios.add($("quem").value+"|"+$("bDia").value+"|"+$("bHora").value);renderAll();toast("Horário bloqueado na agenda")}
+});
+$("pg").addEventListener("change",rResumo);
+$("goAg").addEventListener("click",e=>{e.preventDefault();$("d1").open=true;$("d1").scrollIntoView({behavior:"smooth"})});
+
+const msgConf=(nome,s,t,dia,h)=>esc(`Olá, ${nome}! 🌸\nSeu horário na Moraes Massagens e Estética está confirmado.\n\n💆 ${s.n}\n👩 ${t.n}\n📅 ${dLabel(new Date(dia+"T12:00"))} às ${h}\n📍 Av. Evandro Lins e Silva, 840\n\nVocê recebe um lembrete 1 dia antes e 1 hora antes. Se ainda não pagou, a chave Pix (CNPJ) é 42.465.448/0001-20.\nPara remarcar, é só responder esta mensagem ou ligar para (21) 99990-6594.`);
+
+$("planos").innerHTML=planos.map((p,i)=>`<div class="opt"><b>${esc(p.n)}</b><span>${esc(p.d)}</span><br><span class="price">${brl(p.v)}/mês</span><div class="acts"><button class="btn sm" data-plano="${i}">Assinar</button></div></div>`).join("");
+
+// terapeuta
+$("quem").innerHTML=ters.map(t=>`<option value="${t.id}">${esc(t.n)}</option>`).join("");
+$("bDia").innerHTML=dias.map(d=>`<option value="${dk(d)}">${dLabel(d)}</option>`).join("");
+$("bHora").innerHTML=horas.map(h=>`<option>${h}</option>`).join("");
+$("quem").addEventListener("change",renderTer);
+$("nova").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
+ fila.push({t:$("quem").value,url:URL.createObjectURL(f)});e.target.value="";renderAll();toast("Foto enviada. Aguardando aprovação da administração")});
+function renderTer(){const t=ters.find(x=>x.id===$("quem").value);const pend=fila.find(f=>f.t===t.id);
+ $("minhaFoto").innerHTML=`<img src="${esc(t.foto)}" alt=""><div><b>${esc(t.n)}</b><br>${pend?'<span class="tag wait">Nova foto aguardando aprovação</span>':'<span class="tag ok">Foto aprovada e no ar</span>'}</div>`;
+ const m=ags.filter(a=>a.t===t.id&&(a.dia===dk(dias[0])||a.dia===dk(dias[1])));
+ const b=[...bloqueios].filter(x=>x.startsWith(t.id+"|"));
+ $("minhaAgenda").innerHTML=(m.length?m.map(a=>`<div class="opt"><b>${dLabel(new Date(a.dia+"T12:00"))} · ${a.h}</b><span>${esc(a.sn||servs.find(s=>s.id===a.s).n)} · ${esc(a.nome)} · ${esc(a.pago)}</span></div>`).join(""):`<p class="note">Nenhum atendimento hoje e amanhã.</p>`)+
+  b.map(x=>{const[,d,h]=x.split("|");return `<div class="opt"><b>${dLabel(new Date(d+"T12:00"))} · ${h}</b><span>Horário bloqueado</span></div>`}).join("")}
+
+// admin
+function renderAdm(){$("nFotos").textContent=fila.length;
+ $("fila").innerHTML=fila.length?fila.map((f,i)=>`<div class="item"><img src="${esc(f.url)}" alt=""><div><b>${esc(ters.find(t=>t.id===f.t).n)}</b><div class="note">Confira se segue a regra: uniforme, ambiente da clínica, sem pose sensual.</div><div class="acts"><button class="btn sm" data-ap="${i}">Aprovar</button><button class="btn sm ghost" data-rec="${i}">Recusar</button></div></div></div>`).join(""):`<p class="note">Nenhuma foto pendente. Quando uma terapeuta enviar foto nova, ela aparece aqui.</p>`;
+ $("ags").innerHTML=ags.map(a=>`<div class="opt"><b>${dLabel(new Date(a.dia+"T12:00"))} · ${a.h} · ${esc(ters.find(t=>t.id===a.t).n)}</b><span>${esc(a.sn||servs.find(s=>s.id===a.s).n)} · ${esc(a.nome)} · ${esc(a.zap)}</span> <span class="tag ${a.pago==="Link enviado"?"wait":"ok"}">${esc(a.pago)}</span></div>`).join("");
+ $("nProfs").textContent=ters.length;
+ $("profs").innerHTML=ters.map(t=>`<div class="item"><img src="${esc(t.foto)}" alt=""><div><b>${esc(t.n)}</b> <span class="tag ${t.status==="ok"?"ok":"no"}">${t.status==="ok"?"No site":"Pausada"}</span><div class="acts"><button class="btn sm ghost" data-pause="${t.id}">${t.status==="ok"?"Pausar perfil":"Reativar perfil"}</button><button class="btn sm ghost" data-del="${t.id}">Remover</button></div></div></div>`).join("");
+ $("npServs").innerHTML=servs.map(x=>`<button class="opt ${np.esp.includes(x.id)?"sel":""}" data-npserv="${x.id}"><b>${np.esp.includes(x.id)?"✓ ":""}${esc(x.n)}</b></button>`).join("");
+ $("npPrev").innerHTML=np.foto?`<img src="${esc(np.foto)}" alt="" style="width:96px;height:120px;object-fit:cover;border-radius:12px">`:"";
+ $("waEx").innerHTML=msgConf("Ana",servs[0],ters[0],dk(dias[1]),"15:30")}
+
+function renderAll(){renderCli();renderTer();renderAdm()}
+let np={foto:null,esp:servs.map(x=>x.id)};
+$("npFoto").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;np.foto=URL.createObjectURL(f);renderAdm()});
+function refreshQuem(){const v=$("quem").value;$("quem").innerHTML=ters.map(t=>`<option value="${t.id}">${esc(t.n)}</option>`).join("");if(ters.some(t=>t.id===v))$("quem").value=v}
+function route(){const v=(location.hash||"#inicio").slice(1);const view="inicio";
+ document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+view));
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===view))}
+addEventListener("hashchange",route);
+renderAll();route();
+}
+</script>
+</body>
+</html>
