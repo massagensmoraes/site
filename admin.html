@@ -55,7 +55,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid v
 <body>
 <header>
   <img src="logo.png" alt="Moraes Massagens e estética">
-  <div style="display:flex;gap:8px"><a href="./" target="_blank">Ver o site</a><button id="sair" class="hide">Sair</button></div>
+  <div style="display:flex;gap:8px"><a href="./" target="_blank">Ver o site</a><button id="sair" class="hide" style="background:var(--red);font-weight:600">Sair do painel</button></div>
 </header>
 <main>
   <!-- LOGIN -->
@@ -139,6 +139,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid v
       <div id="lMan"></div>
       <div class="acts"><button class="btn" id="addMan">+ Novo tópico</button></div>
     </div></details>
+    <div class="acts" style="margin:18px 0"><button class="btn" id="sair2" style="width:100%">Sair do painel</button></div>
     <p class="small">Dúvida ou problema técnico? Fale com o suporte do site.</p>
   </section>
 </main>
@@ -175,7 +176,7 @@ $("salvarSenha").onclick=async()=>{const a=$("nSenha").value,b=$("nSenha2").valu
   if(a.length<8){toast("A senha precisa ter pelo menos 8 caracteres");return}if(a!==b){toast("As senhas não são iguais");return}
   const {error}=await db.auth.updateUser({password:a});if(error){toast("Não deu certo: "+error.message);return}
   modoSenha=false;history.replaceState(null,"",location.pathname);toast("Senha salva!");iniciar()};
-$("sair").onclick=async()=>{await db.auth.signOut();location.reload()};
+$("sair").onclick=$("sair2").onclick=async()=>{await db.auth.signOut();location.reload()};
 
 async function carregarTudo(){await Promise.all([carregarServ(),carregarCfg()]);carregarPed();carregarProf();carregarReg();carregarPlan();carregarGal();carregarFaq();carregarMan()}
 const brl=v=>Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
