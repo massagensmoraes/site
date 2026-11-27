@@ -45,7 +45,9 @@ nav a.on{outline:2px solid var(--gold);outline-offset:-2px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9;display:flex;align-items:flex-end;justify-content:center;padding:12px}
 .modal.hide{display:none}
 .mbox{background:var(--card);color:var(--ink);border:2px solid var(--gold);border-radius:20px;max-width:440px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 20px 40px rgba(0,0,0,.4)}
-.mbox img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:18px 18px 0 0}
+.mbox img{width:100%;height:auto;max-height:62vh;object-fit:contain;object-position:center top;display:block;background:#111;border-radius:18px 18px 0 0}
+.mbox.foto{max-width:560px;background:#111;border-color:var(--gold)}.mbox.foto img{max-height:82vh;border-radius:18px}
+.mbox.foto .x{display:block;width:100%;background:#111;color:#fff;border:0;padding:12px;font:600 15px inherit;cursor:pointer}
 .mbox .in{padding:16px}
 .mbox ul{margin:8px 0;padding-left:18px}
 .faq details{border-color:var(--line)}
@@ -77,8 +79,12 @@ details[open] summary::after{transform:rotate(180deg)}
 .chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px;margin-top:14px}.chk input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--gold)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .regbox .row{display:flex;justify-content:space-between;font-size:17px}
-.ter{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
-.ter img{width:96px;height:120px;object-fit:cover;border-radius:12px}
+.ter{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:left}
+.ter .zoom{position:relative;display:block;border:3px solid var(--gold);border-radius:14px;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,.18);cursor:zoom-in;transition:transform .2s,box-shadow .2s}
+.ter .zoom:hover{transform:scale(1.02);box-shadow:0 10px 22px rgba(200,16,46,.35)}
+.ter .zoom img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;display:block}
+.ter .zoom i{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.7);color:#fff;font-style:normal;font-size:12px;padding:3px 9px;border-radius:999px}
+.ter span{display:block}
 .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
 .days .opt{flex:none;width:76px;text-align:center;padding:10px 6px}
 .hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:12px}
@@ -265,7 +271,7 @@ function heroPics(){$("heroPics").innerHTML=ters.filter(t=>t.status==="ok").map(
 function abrirTer(id){const t=ters.find(x=>x.id===id);if(!t)return;
  const lista=t.esp.map(e=>servs.find(s=>s.id===e)).filter(Boolean);
  const fone=(t.tel||"").replace(/\D/g,"");const zap="https://wa.me/"+(fone.length>=12?fone:fone.length>=10?"55"+fone:CFG.whatsapp)+"?text="+encodeURIComponent(`Olá, ${t.n}! Vi o site da Moraes e quero agendar um horário.`);
- $("mbox").innerHTML=`<img src="${esc(t.foto)}" alt="${esc(t.n)}"><div class="in"><h2 style="font-size:26px">${esc(t.n)}</h2>${t.bio?`<p>${esc(t.bio)}</p>`:""}
+ $("mbox").className="mbox";$("mbox").innerHTML=`<img src="${esc(t.foto)}" alt="${esc(t.n)}"><div class="in"><h2 style="font-size:26px">${esc(t.n)}</h2>${t.bio?`<p>${esc(t.bio)}</p>`:""}
   <b>O que ela faz</b><ul>${lista.map(s=>`<li>${esc(s.n)}${s.dep?"":` · <span class="price">${brl(s.v)}</span>`}</li>`).join("")}</ul>
   <div class="acts"><button class="btn" data-agcom="${esc(t.id)}" style="width:100%">Agendar com ${esc(t.n)} pelo site</button><a class="btn ghost" href="${esc(zap)}" style="width:100%">Chamar no WhatsApp</a><button class="btn ghost" data-fechar="1" style="width:100%">Fechar</button></div></div>`;
  $("modal").classList.remove("hide")}
@@ -278,7 +284,7 @@ function rServs(){const m=servs.filter(x=>!x.dep),d=servs.find(x=>x.dep);
   <button class="btn" data-depok="1" style="width:100%;margin-top:8px" ${st.reg.length?"":"disabled"}>${st.reg.length?"Continuar":"Toque nas regiões que você quer"}</button></div>`:"");
  $("s1").textContent=cur()?cur().n:""}
 function rTers(){const l=ters.filter(t=>t.status==="ok"&&(!st.s||t.esp.includes(st.s)));
- $("ters").innerHTML=l.map(t=>`<button class="opt ter ${st.t===t.id?"sel":""}" data-t="${t.id}"><img src="${esc(t.foto)}" alt=""><div><b>${esc(t.n)}</b><span>${t.esp.map(e=>servs.find(s=>s.id===e)).filter(Boolean).map(s=>esc(s.n)).join(" · ")}</span></div></button>`).join("");
+ $("ters").innerHTML=l.map(t=>`<button class="opt ter ${st.t===t.id?"sel":""}" data-t="${t.id}"><span class="zoom" data-zoom="${esc(t.foto)}" role="img" aria-label="Ampliar foto de ${esc(t.n)}"><img src="${esc(t.foto)}" alt="${esc(t.n)}"><i>🔍 ampliar</i></span><div><b>${esc(t.n)}</b><span>${t.esp.map(e=>servs.find(s=>s.id===e)).filter(Boolean).map(s=>esc(s.n)).join(" · ")}</span></div></button>`).join("");
  $("s2").textContent=st.t?ters.find(x=>x.id===st.t).n:""}
 const ocupado=(t,dia,h)=>bloqueios.has(t+"|"+dia+"|"+h)||ags.some(a=>a.t===t&&a.dia===dia&&a.h===h);
 function rDias(){$("days").innerHTML=dias.map(d=>`<button class="opt ${st.dia===dk(d)?"sel":""}" data-d="${dk(d)}"><b>${d.getDate()}</b><span>${d.toLocaleDateString("pt-BR",{weekday:"short"})}</span></button>`).join("");
@@ -293,6 +299,7 @@ function rResumo(){const s=cur(),t=ters.find(x=>x.id===st.t);
 function renderCli(){heroPics();rServs();rTers();rDias();rResumo()}
 
 document.addEventListener("click",e=>{
+ const z=e.target.closest("[data-zoom]");if(z){e.preventDefault();e.stopPropagation();$("mbox").className="mbox foto";$("mbox").innerHTML=`<img src="${esc(z.dataset.zoom)}" alt=""><button class="x" data-fechar="1">Fechar</button>`;$("modal").classList.remove("hide");return}
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.ver){abrirTer(b.dataset.ver);return}
  else if(b.dataset.fechar){$("modal").classList.add("hide");return}
