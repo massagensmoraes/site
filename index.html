@@ -89,7 +89,7 @@ input,select{width:100%;min-height:46px;border:1.5px solid var(--line);border-ra
 <header>
   <div class="brand">
     <h1 style="margin:0"><img src="logo.png" alt="Moraes Massagens e estética"></h1>
-    <a class="tel" href="https://wa.me/5521999906594">WhatsApp (21) 99990-6594</a>
+    <a class="tel" id="cTel" href="https://wa.me/5521999906594">WhatsApp (21) 99990-6594</a>
   </div>
   <nav>
     <a href="#inicio" data-v="inicio">Agendar</a>
@@ -102,10 +102,10 @@ input,select{width:100%;min-height:46px;border:1.5px solid var(--line);border-ra
   <div class="hero">
     <div>
       <div class="script">Moraes Massagens e estética</div>
-      <h2>Seu momento de cuidado, com hora marcada</h2>
-      <p>Escolha a terapia, a profissional, o dia e o horário. Pague pelo Pix e chegue com tudo pago e o horário garantido.</p>
-      <div class="acts"><a class="btn" href="#agendar" id="goAg">Agendar agora</a><a class="btn ghost" href="https://wa.me/5521999906594">Falar no WhatsApp</a></div>
-      <p class="note">Todos os dias, das 8h às 22h · Av. Evandro Lins e Silva, 840 · Rio de Janeiro · <a href="https://www.google.com/maps/search/?api=1&query=Avenida+Evandro+Lins+e+Silva+840+22631-470">ver no mapa</a><br>Telefone e WhatsApp: (21) 99990-6594</p>
+      <h2 id="cTit">Seu momento de cuidado, com hora marcada</h2>
+      <p id="cSub">Escolha a terapia, a profissional, o dia e o horário. Pague pelo Pix e chegue com tudo pago e o horário garantido.</p>
+      <div class="acts"><a class="btn" href="#agendar" id="goAg">Agendar agora</a><a class="btn ghost" id="cWa" href="https://wa.me/5521999906594">Falar no WhatsApp</a></div>
+      <p class="note" id="cHero">Todos os dias, das 8h às 22h · Av. Evandro Lins e Silva, 840 · Rio de Janeiro · <a href="https://www.google.com/maps/search/?api=1&query=Avenida+Evandro+Lins+e+Silva+840+22631-470">ver no mapa</a><br>Telefone e WhatsApp: (21) 99990-6594</p>
     </div>
     <div class="pair" id="heroPics"></div>
   </div>
@@ -125,7 +125,7 @@ input,select{width:100%;min-height:46px;border:1.5px solid var(--line);border-ra
     <p>Plano mensal com 2 sessões, prioridade na agenda e aviso no WhatsApp quando abrirem horários novos.</p>
     <div class="grid" id="planos"></div>
   </div></details>
-  <p class="note">Moraes Massagens e estética · Av. Evandro Lins e Silva, 840 · CEP 22631-470 · Rio de Janeiro<br>Aberto todos os dias, das 8h às 22h · Telefone e WhatsApp (21) 99990-6594</p>
+  <p class="note" id="cFoot">Moraes Massagens e estética · Av. Evandro Lins e Silva, 840 · CEP 22631-470 · Rio de Janeiro<br>Aberto todos os dias, das 8h às 22h · Telefone e WhatsApp (21) 99990-6594</p>
   
 </section>
 
@@ -198,6 +198,27 @@ const ters=[
 ];
 const planos=[{n:"Clube Relax",d:"2 massagens por mês (relaxante, bambu, pedras, desportiva ou miofascial)",v:360},{n:"Clube Premium",d:"1 massagem à escolha + 1 tântrica terapêutica por mês",v:410}];
 const horas=["08:00","09:30","11:00","12:30","14:00","15:30","17:00","18:30","20:00"];
+const SB="https://ruzmzufwqmnqicfgbmad.supabase.co",SK="sb_publishable_i9s2qCEspadlNb-kaJHdlw_drQw6HVi";
+const CFG={whatsapp:"5521999906594",whatsapp_exibicao:"(21) 99990-6594",pix_chave:"42.465.448/0001-20",pix_tipo:"CNPJ",endereco:"Av. Evandro Lins e Silva, 840",cep:"22631-470",cidade:"Rio de Janeiro",abre:"08:00",fecha:"22:00",intervalo_min:90};
+const q=t=>fetch(`${SB}/rest/v1/${t}`,{headers:{apikey:SK,Authorization:"Bearer "+SK}}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+const hm=h=>{const[a,b]=h.split(":").map(Number);return a*60+b},mh=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+function aplicarCfg(){const hr=`Todos os dias, das ${CFG.abre.replace(":00","h")} às ${CFG.fecha.replace(":00","h")}`,mapa="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(CFG.endereco+" "+CFG.cep);
+ $("cTel").href=$("cWa").href="https://wa.me/"+CFG.whatsapp;$("cTel").textContent="WhatsApp "+CFG.whatsapp_exibicao;
+ if(CFG.titulo)$("cTit").textContent=CFG.titulo;if(CFG.subtitulo)$("cSub").textContent=CFG.subtitulo;
+ $("cHero").innerHTML=`${esc(hr)} · ${esc(CFG.endereco)} · ${esc(CFG.cidade)} · <a href="${esc(mapa)}">ver no mapa</a><br>Telefone e WhatsApp: ${esc(CFG.whatsapp_exibicao)}`;
+ $("cFoot").innerHTML=`Moraes Massagens e estética · ${esc(CFG.endereco)} · CEP ${esc(CFG.cep)} · ${esc(CFG.cidade)}<br>${esc(hr)} · Telefone e WhatsApp ${esc(CFG.whatsapp_exibicao)}`}
+async function carregar(){try{
+ const [cf,sv,rg,pr,pl]=await Promise.all([q("config?select=*"),q("servicos?select=*&ativo=eq.true&order=ordem"),q("regioes_depilacao?select=*&ativo=eq.true&order=ordem"),q("profissionais?select=*&ativa=eq.true&order=ordem"),q("planos?select=*&ativo=eq.true&order=ordem")]);
+ if(cf[0])Object.assign(CFG,cf[0]);
+ servs.length=0;sv.forEach(x=>servs.push({id:x.id,n:x.nome,d:x.descricao,min:x.duracao_min,v:+x.preco}));
+ regs.length=0;rg.forEach(x=>regs.push([x.nome,+x.preco]));
+ if(regs.length)servs.push({id:"dep",n:"Depilação",d:"Na cera ou na máquina, por região. Escolha uma ou mais.",min:0,v:Math.min(...regs.map(r=>r[1])),dep:1});
+ ters.length=0;pr.forEach(x=>ters.push({id:x.id,n:x.nome,foto:x.foto_url,esp:[...x.servicos,...(x.faz_depilacao?["dep"]:[])],status:"ok"}));
+ planos.length=0;pl.forEach(x=>planos.push({n:x.nome,d:x.descricao,v:+x.preco}));
+ horas.length=0;for(let m=hm(CFG.abre);m+60<=hm(CFG.fecha);m+=(+CFG.intervalo_min||90))horas.push(mh(m));
+ $("planos").innerHTML=planos.map((p,i)=>`<div class="opt"><b>${esc(p.n)}</b><span>${esc(p.d)}</span><br><span class="price">${brl(p.v)}/mês</span><div class="acts"><button class="btn sm" data-plano="${i}">Assinar</button></div></div>`).join("");
+ aplicarCfg();st.s=null;st.t=null;st.h=null;renderCli();
+}catch(e){console.log("dados locais",e)}}
 const fila=[];
 const bloqueios=new Set();
 const ags=[];
@@ -247,7 +268,7 @@ document.addEventListener("click",e=>{
  else if(b.dataset.go){const d=$("d"+b.dataset.go);d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})}
  else if(b.dataset.d){st.dia=b.dataset.d;st.h=null;renderCli();$("hours").scrollIntoView({behavior:"smooth",block:"center"});toast("Agora toque no horário")}
  else if(b.dataset.h){st.h=b.dataset.h;renderCli();$("d3").open=false;$("d4").open=true;$("d4").scrollIntoView({behavior:"smooth",block:"start"})}
- else if(b.id==="copia"){try{navigator.clipboard.writeText("42465448000120").then(()=>toast("Chave Pix copiada"),()=>toast("Copie a chave: 42.465.448/0001-20"))}catch(_){toast("Copie a chave: 42.465.448/0001-20")}}
+ else if(b.id==="copia"){try{navigator.clipboard.writeText(CFG.pix_chave.replace(/[^0-9A-Za-z@.+-]/g,"")).then(()=>toast("Chave Pix copiada"),()=>toast("Copie a chave: "+CFG.pix_chave))}catch(_){toast("Copie a chave: "+CFG.pix_chave)}}
  else if(b.id==="confirma"){const nome=$("nome").value.trim(),zap=$("zap").value.trim();
   if(!nome){toast("Preencha seu nome");$("nome").focus();return}
   if(zap.replace(/\D/g,"").length<10){toast("Confira o WhatsApp com DDD");$("zap").focus();return}
@@ -255,17 +276,17 @@ document.addEventListener("click",e=>{
   ags.unshift({t:t.id,s:s.id,sn:s.n,dia:st.dia,h:st.h,nome,zap,pago:$("pg").value==="sinal"?"Sinal pago":$("pg").value==="link"?"Link enviado":"Pago"});
   const pgv=$("pg").value,val=pgv==="sinal"?s.v*.3:s.v;
   const txt=`Olá! Sou ${nome}. Agendei ${s.n} com ${t.n} em ${dLabel(new Date(st.dia+"T12:00"))} às ${st.h}. Segue o comprovante do Pix de ${brl(val)}.`;
-  const wa="https://wa.me/5521999906594?text="+encodeURIComponent(txt);
+  const wa="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(txt);
   $("resumo").innerHTML=pgv==="link"
    ?`<p><b>Horário reservado!</b> O link de pagamento por cartão chega no seu WhatsApp ${esc(zap)} em instantes.</p><div class="wa">${msgConf(nome,s,t,st.dia,st.h)}</div>`
    :`<p><b>Pedido feito! Para garantir o horário, faça o Pix:</b></p>
-   <div class="row"><span>1. Copie a chave Pix (CNPJ)</span></div><div class="pix">42.465.448/0001-20</div><button class="btn sm ghost" id="copia" style="color:#fff">Copiar chave Pix</button>
+   <div class="row"><span>1. Copie a chave Pix (${esc(CFG.pix_tipo)})</span></div><div class="pix">${esc(CFG.pix_chave)}</div><button class="btn sm ghost" id="copia" style="color:#fff">Copiar chave Pix</button>
    <div class="row" style="margin-top:10px"><span>2. No app do seu banco, pague</span><b class="price">${brl(val)}</b></div>
    <div class="row"><span>3. Envie o comprovante</span></div>
    <a class="btn" style="width:100%;margin-top:6px" href="${wa}">Enviar comprovante no WhatsApp</a>
    <p class="note" style="color:#cfc6c4">Assim que o comprovante chega, a Moraes confirma o horário pelo WhatsApp.</p>`;
   st={s:null,t:null,dia:dk(dias[0]),h:null,reg:[],met:"cera"};rServs();rTers();rDias();renderAdm();renderTer();toast("Agendamento confirmado")}
- else if(b.dataset.plano){const pl=planos[+b.dataset.plano];location.href="https://wa.me/5521999906594?text="+encodeURIComponent(`Olá! Quero assinar o ${pl.n} (${brl(pl.v)}/mês).`)}
+ else if(b.dataset.plano){const pl=planos[+b.dataset.plano];location.href="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(`Olá! Quero assinar o ${pl.n} (${brl(pl.v)}/mês).`)}
  else if(b.dataset.ap){const f=fila[+b.dataset.ap];const t=ters.find(x=>x.id===f.t);t.foto=f.url;fila.splice(+b.dataset.ap,1);renderAll();toast("Foto aprovada e publicada no site")}
  else if(b.dataset.rec){fila.splice(+b.dataset.rec,1);renderAll();toast("Foto recusada. A terapeuta foi avisada com a regra de fotos")}
  else if(b.dataset.npserv){const id=b.dataset.npserv;np.esp=np.esp.includes(id)?np.esp.filter(x=>x!==id):[...np.esp,id];renderAdm()}
@@ -286,7 +307,7 @@ document.addEventListener("click",e=>{
 $("pg").addEventListener("change",rResumo);
 $("goAg").addEventListener("click",e=>{e.preventDefault();$("d1").open=true;$("d1").scrollIntoView({behavior:"smooth"})});
 
-const msgConf=(nome,s,t,dia,h)=>esc(`Olá, ${nome}! 🌸\nSeu horário na Moraes Massagens e Estética está confirmado.\n\n💆 ${s.n}\n👩 ${t.n}\n📅 ${dLabel(new Date(dia+"T12:00"))} às ${h}\n📍 Av. Evandro Lins e Silva, 840\n\nVocê recebe um lembrete 1 dia antes e 1 hora antes. Se ainda não pagou, a chave Pix (CNPJ) é 42.465.448/0001-20.\nPara remarcar, é só responder esta mensagem ou ligar para (21) 99990-6594.`);
+const msgConf=(nome,s,t,dia,h)=>esc(`Olá, ${nome}! 🌸\nSeu horário na Moraes Massagens e Estética está confirmado.\n\n💆 ${s.n}\n👩 ${t.n}\n📅 ${dLabel(new Date(dia+"T12:00"))} às ${h}\n📍 ${CFG.endereco}\n\nVocê recebe um lembrete 1 dia antes e 1 hora antes. Se ainda não pagou, a chave Pix (${CFG.pix_tipo}) é ${CFG.pix_chave}.\nPara remarcar, é só responder esta mensagem ou ligar para ${CFG.whatsapp_exibicao}.`);
 
 $("planos").innerHTML=planos.map((p,i)=>`<div class="opt"><b>${esc(p.n)}</b><span>${esc(p.d)}</span><br><span class="price">${brl(p.v)}/mês</span><div class="acts"><button class="btn sm" data-plano="${i}">Assinar</button></div></div>`).join("");
 
@@ -322,7 +343,7 @@ function route(){const v=(location.hash||"#inicio").slice(1);const view="inicio"
  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+view));
  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===view))}
 addEventListener("hashchange",route);
-renderAll();route();
+renderAll();route();carregar();
 }
 </script>
 </body>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel · Moraes Massagens e Estética</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3f2;--card:#fff;--ink:#151212;--mut:#655b59;--red:#e8261a;--red2:#c4160c;--line:#e7dedc;--ok:#1f7a45}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:800;margin:0;line-height:1.15}
+header{background:#000;color:#fff;padding:14px max(4vw,14px);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header img{height:46px;display:block}
+header a,header button{color:#fff;font:500 14px Jost,sans-serif;background:none;border:1.5px solid var(--red);border-radius:999px;padding:8px 14px;text-decoration:none;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+details{background:var(--card);border:1.5px solid var(--red);border-radius:16px;margin:0 0 12px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;font:800 17px Montserrat,sans-serif;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▼";color:var(--red);font-size:12px;transition:transform .2s}
+details[open] summary::after{transform:rotate(180deg)}
+.in{padding:0 18px 18px}
+.help{color:var(--mut);font-size:14px;margin:0 0 12px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,textarea,select{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font:16px Jost,sans-serif;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--red);color:#fff;font:600 15px Jost,sans-serif;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.5}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.item{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.prof{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px}
+.prof img{width:96px;height:120px;object-fit:cover;border-radius:10px;background:#eee}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;font-size:14px;cursor:pointer;user-select:none}
+.chip input{width:18px;min-height:18px;height:18px;accent-color:var(--red)}
+.sw{display:flex;align-items:center;gap:8px;font-size:15px;margin-top:10px}.sw input{width:22px;min-height:22px;height:22px;accent-color:var(--red)}
+.off{opacity:.55}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140px);background:#000;color:#fff;padding:12px 18px;border-radius:12px;transition:transform .3s;z-index:9;max-width:92vw}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.hide{display:none!important}
+.small{font-size:13px;color:var(--mut)}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="Moraes Massagens e estética">
+  <div style="display:flex;gap:8px"><a href="./" target="_blank">Ver o site</a><button id="sair" class="hide">Sair</button></div>
+</header>
+<main>
+  <!-- LOGIN -->
+  <section id="vLogin" class="box hide">
+    <h2>Painel da Moraes</h2>
+    <p class="help">Entre com seu e-mail e senha para editar o site.</p>
+    <label for="lEmail">E-mail</label><input id="lEmail" type="email" autocomplete="username">
+    <label for="lSenha">Senha</label><input id="lSenha" type="password" autocomplete="current-password">
+    <div class="acts"><button class="btn" id="entrar">Entrar</button><button class="btn ghost" id="esqueci">Esqueci a senha</button></div>
+  </section>
+
+  <!-- NOVA SENHA -->
+  <section id="vSenha" class="box hide">
+    <h2>Crie sua senha</h2>
+    <p class="help">Escolha uma senha com pelo menos 8 caracteres. Você vai usar para entrar no painel.</p>
+    <label for="nSenha">Nova senha</label><input id="nSenha" type="password" autocomplete="new-password">
+    <label for="nSenha2">Repita a senha</label><input id="nSenha2" type="password" autocomplete="new-password">
+    <div class="acts"><button class="btn" id="salvarSenha">Salvar senha</button></div>
+  </section>
+
+  <section id="vNaoAdmin" class="box hide"><h2>Acesso não liberado</h2><p class="help">Este e-mail não tem permissão para editar o site.</p></section>
+
+  <!-- PAINEL -->
+  <section id="vPainel" class="hide">
+    <p class="help">Tudo o que você salvar aqui aparece no site na hora. Toque em cada bloco para abrir.</p>
+
+    <details open><summary>Profissionais</summary><div class="in">
+      <p class="help">Troque fotos, nomes e serviços. Use fotos profissionais, de uniforme, no ambiente do espaço, e só de quem assinou o termo de imagem.</p>
+      <div id="lProf"></div>
+      <div class="acts"><button class="btn" id="addProf">+ Adicionar profissional</button></div>
+    </div></details>
+
+    <details><summary>Massagens e preços</summary><div class="in">
+      <div id="lServ"></div>
+      <div class="acts"><button class="btn" id="addServ">+ Adicionar massagem</button></div>
+    </div></details>
+
+    <details><summary>Depilação (regiões e preços)</summary><div class="in">
+      <div id="lReg"></div>
+      <div class="acts"><button class="btn" id="addReg">+ Adicionar região</button></div>
+    </div></details>
+
+    <details><summary>Clube (assinaturas)</summary><div class="in">
+      <div id="lPlan"></div>
+      <div class="acts"><button class="btn" id="addPlan">+ Adicionar plano</button></div>
+    </div></details>
+
+    <details><summary>Informações do espaço</summary><div class="in" id="fCfg">
+      <label for="c_titulo">Título do site</label><input id="c_titulo">
+      <label for="c_subtitulo">Texto abaixo do título</label><textarea id="c_subtitulo"></textarea>
+      <div class="row2"><div><label for="c_whatsapp">WhatsApp (só números, com 55 e DDD)</label><input id="c_whatsapp" inputmode="numeric"></div>
+      <div><label for="c_whatsapp_exibicao">WhatsApp como aparece no site</label><input id="c_whatsapp_exibicao"></div></div>
+      <div class="row2"><div><label for="c_pix_chave">Chave Pix</label><input id="c_pix_chave"></div>
+      <div><label for="c_pix_tipo">Tipo da chave</label><select id="c_pix_tipo"><option>CNPJ</option><option>CPF</option><option>celular</option><option>e-mail</option><option>aleatória</option></select></div></div>
+      <label for="c_endereco">Endereço</label><input id="c_endereco">
+      <div class="row2"><div><label for="c_cep">CEP</label><input id="c_cep"></div><div><label for="c_cidade">Cidade</label><input id="c_cidade"></div></div>
+      <div class="row2"><div><label for="c_abre">Abre às</label><input id="c_abre" type="time"></div><div><label for="c_fecha">Fecha às</label><input id="c_fecha" type="time"></div></div>
+      <label for="c_intervalo_min">Intervalo entre horários (minutos)</label><input id="c_intervalo_min" type="number" min="15" step="15">
+      <div class="acts"><button class="btn" id="salvarCfg">Salvar informações</button></div>
+    </div></details>
+    <p class="small">Dúvida ou problema técnico? Fale com o suporte do site.</p>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const SB="https://ruzmzufwqmnqicfgbmad.supabase.co",SK="sb_publishable_i9s2qCEspadlNb-kaJHdlw_drQw6HVi";
+const db=supabase.createClient(SB,SK,{auth:{detectSessionInUrl:true,persistSession:true}});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2800)};
+const show=v=>["vLogin","vSenha","vNaoAdmin","vPainel"].forEach(x=>$(x).classList.toggle("hide",x!==v));
+let SERV=[],modoSenha=/type=(recovery|invite)/.test(location.hash);
+const fotoUrl=u=>!u?"":/^https?:/.test(u)?u:"./"+u;
+
+async function iniciar(){
+  const {data:{session}}=await db.auth.getSession();
+  $("sair").classList.toggle("hide",!session);
+  if(!session){show("vLogin");return}
+  if(modoSenha){show("vSenha");return}
+  const {data}=await db.from("admins").select("email");
+  if(!data||!data.length){show("vNaoAdmin");return}
+  show("vPainel");carregarTudo();
+}
+db.auth.onAuthStateChange((ev)=>{if(ev==="PASSWORD_RECOVERY"){modoSenha=true;show("vSenha")}});
+
+$("entrar").onclick=async()=>{const {error}=await db.auth.signInWithPassword({email:$("lEmail").value.trim(),password:$("lSenha").value});
+  if(error){toast("E-mail ou senha incorretos");return}iniciar()};
+$("esqueci").onclick=async()=>{const email=$("lEmail").value.trim();if(!email){toast("Digite seu e-mail primeiro");return}
+  await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});toast("Enviamos um link para criar nova senha no seu e-mail")};
+$("salvarSenha").onclick=async()=>{const a=$("nSenha").value,b=$("nSenha2").value;
+  if(a.length<8){toast("A senha precisa ter pelo menos 8 caracteres");return}if(a!==b){toast("As senhas não são iguais");return}
+  const {error}=await db.auth.updateUser({password:a});if(error){toast("Não deu certo: "+error.message);return}
+  modoSenha=false;history.replaceState(null,"",location.pathname);toast("Senha salva!");iniciar()};
+$("sair").onclick=async()=>{await db.auth.signOut();location.reload()};
+
+async function carregarTudo(){await Promise.all([carregarServ(),carregarCfg()]);carregarProf();carregarReg();carregarPlan()}
+
+// ---------- PROFISSIONAIS ----------
+async function carregarProf(){const {data}=await db.from("profissionais").select("*").order("ordem");
+  $("lProf").innerHTML=(data||[]).map(p=>`<div class="item ${p.ativa?"":"off"}" data-id="${esc(p.id)}"><div class="prof">
+   <div><img src="${esc(fotoUrl(p.foto_url))}" alt=""><label class="btn ghost sm" style="margin-top:6px;width:96px">Trocar foto<input type="file" accept="image/*" class="hide" data-foto></label></div>
+   <div><label>Nome no site</label><input data-f="nome" value="${esc(p.nome)}">
+   <label>Serviços que ela faz</label><div class="chips">${SERV.map(s=>`<label class="chip"><input type="checkbox" data-sv="${esc(s.id)}" ${p.servicos.includes(s.id)?"checked":""}>${esc(s.nome)}</label>`).join("")}
+   <label class="chip"><input type="checkbox" data-f="faz_depilacao" ${p.faz_depilacao?"checked":""}>Depilação</label></div>
+   <label class="sw"><input type="checkbox" data-f="ativa" ${p.ativa?"checked":""}>Aparece no site</label>
+   <div class="acts"><button class="btn sm" data-save="prof">Salvar</button><button class="btn ghost sm" data-del="profissionais">Remover</button></div></div></div></div>`).join("")||`<p class="help">Nenhuma profissional cadastrada.</p>`}
+
+async function enviarFoto(file){
+  const img=await createImageBitmap(file);const k=Math.min(1,800/Math.max(img.width,img.height));
+  const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));const nome=`prof-${Date.now()}.jpg`;
+  const {error}=await db.storage.from("fotos").upload(nome,blob,{contentType:"image/jpeg"});if(error)throw error;
+  return db.storage.from("fotos").getPublicUrl(nome).data.publicUrl}
+
+document.addEventListener("change",async e=>{
+  if(!e.target.matches("[data-foto]"))return;const f=e.target.files[0];if(!f)return;
+  const it=e.target.closest("[data-id]");toast("Enviando foto...");
+  try{const url=await enviarFoto(f);const {error}=await db.from("profissionais").update({foto_url:url}).eq("id",it.dataset.id);if(error)throw error;
+    it.querySelector("img").src=url;toast("Foto trocada! Já está no site")}catch(err){toast("Não deu para enviar a foto")}});
+
+$("addProf").onclick=async()=>{const {error}=await db.from("profissionais").insert({nome:"Nova profissional",servicos:SERV.map(s=>s.id),ativa:false,ordem:99});
+  if(error){toast("Erro ao adicionar");return}await carregarProf();toast("Preencha o nome, troque a foto e marque 'Aparece no site'")};
+
+// ---------- SERVIÇOS ----------
+async function carregarServ(){const {data}=await db.from("servicos").select("*").order("ordem");SERV=data||[];
+  $("lServ").innerHTML=SERV.map(s=>`<div class="item ${s.ativo?"":"off"}" data-id="${esc(s.id)}">
+   <label>Nome</label><input data-f="nome" value="${esc(s.nome)}">
+   <label>Descrição</label><textarea data-f="descricao">${esc(s.descricao)}</textarea>
+   <div class="row2"><div><label>Preço (R$)</label><input data-f="preco" type="number" step="0.01" value="${esc(s.preco)}"></div>
+   <div><label>Duração (minutos)</label><input data-f="duracao_min" type="number" step="5" value="${esc(s.duracao_min)}"></div></div>
+   <label class="sw"><input type="checkbox" data-f="ativo" ${s.ativo?"checked":""}>Aparece no site</label>
+   <div class="acts"><button class="btn sm" data-save="servicos">Salvar</button><button class="btn ghost sm" data-del="servicos">Remover</button></div></div>`).join("")}
+$("addServ").onclick=async()=>{const {error}=await db.from("servicos").insert({id:"s"+Date.now().toString(36),nome:"Nova massagem",preco:0,ativo:false,ordem:99});
+  if(error){toast("Erro ao adicionar");return}await carregarServ();carregarProf();toast("Preencha e marque 'Aparece no site'")};
+
+// ---------- DEPILAÇÃO ----------
+async function carregarReg(){const {data}=await db.from("regioes_depilacao").select("*").order("ordem");
+  $("lReg").innerHTML=(data||[]).map(r=>`<div class="item ${r.ativo?"":"off"}" data-id="${r.id}"><div class="row2">
+   <div><label>Região</label><input data-f="nome" value="${esc(r.nome)}"></div><div><label>Preço (R$)</label><input data-f="preco" type="number" step="0.01" value="${esc(r.preco)}"></div></div>
+   <label class="sw"><input type="checkbox" data-f="ativo" ${r.ativo?"checked":""}>Aparece no site</label>
+   <div class="acts"><button class="btn sm" data-save="regioes_depilacao">Salvar</button><button class="btn ghost sm" data-del="regioes_depilacao">Remover</button></div></div>`).join("")}
+$("addReg").onclick=async()=>{await db.from("regioes_depilacao").insert({nome:"Nova região",preco:0,ordem:99});carregarReg()};
+
+// ---------- PLANOS ----------
+async function carregarPlan(){const {data}=await db.from("planos").select("*").order("ordem");
+  $("lPlan").innerHTML=(data||[]).map(r=>`<div class="item ${r.ativo?"":"off"}" data-id="${r.id}">
+   <label>Nome do plano</label><input data-f="nome" value="${esc(r.nome)}"><label>O que inclui</label><textarea data-f="descricao">${esc(r.descricao)}</textarea>
+   <label>Preço por mês (R$)</label><input data-f="preco" type="number" step="0.01" value="${esc(r.preco)}">
+   <label class="sw"><input type="checkbox" data-f="ativo" ${r.ativo?"checked":""}>Aparece no site</label>
+   <div class="acts"><button class="btn sm" data-save="planos">Salvar</button><button class="btn ghost sm" data-del="planos">Remover</button></div></div>`).join("")||`<p class="help">Nenhum plano.</p>`}
+$("addPlan").onclick=async()=>{await db.from("planos").insert({nome:"Novo plano",preco:0,ativo:false,ordem:99});carregarPlan()};
+
+// ---------- CONFIG ----------
+const CAMPOS=["titulo","subtitulo","whatsapp","whatsapp_exibicao","pix_chave","pix_tipo","endereco","cep","cidade","abre","fecha","intervalo_min"];
+async function carregarCfg(){const {data}=await db.from("config").select("*").eq("id",1).single();if(data)CAMPOS.forEach(k=>$("c_"+k).value=data[k]??"")}
+$("salvarCfg").onclick=async()=>{const v={};CAMPOS.forEach(k=>v[k]=$("c_"+k).value.trim());v.whatsapp=v.whatsapp.replace(/\D/g,"");v.intervalo_min=+v.intervalo_min||90;
+  if(v.whatsapp.length<12){toast("WhatsApp: use 55 + DDD + número");return}
+  const {error}=await db.from("config").update({...v,atualizado_em:new Date().toISOString()}).eq("id",1);toast(error?"Erro ao salvar":"Informações salvas!")};
+
+// ---------- SALVAR / REMOVER genérico ----------
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.save){const it=b.closest("[data-id]"),id=it.dataset.id,v={};
+    it.querySelectorAll("[data-f]").forEach(f=>{v[f.dataset.f]=f.type==="checkbox"?f.checked:(f.type==="number"?+f.value:f.value.trim())});
+    let tab=b.dataset.save;if(tab==="prof"){tab="profissionais";v.servicos=[...it.querySelectorAll("[data-sv]:checked")].map(x=>x.dataset.sv)}
+    if(v.nome!==undefined&&!v.nome){toast("O nome não pode ficar vazio");return}
+    const {error}=await db.from(tab).update(v).eq("id",id);if(error){toast("Erro ao salvar");return}
+    it.classList.toggle("off",v.ativa===false||v.ativo===false);toast("Salvo! Já está no site");if(tab==="servicos")carregarProf()}
+  if(b.dataset.del){if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Toque de novo para remover";setTimeout(()=>{b.dataset.ok="";b.textContent="Remover"},4000);return}
+    const it=b.closest("[data-id]");const {error}=await db.from(b.dataset.del).delete().eq("id",it.dataset.id);
+    if(error){toast("Erro ao remover");return}it.remove();toast("Removido")}
+});
+
+iniciar();
+}
+</script>
+</body>
+</html>
