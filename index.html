@@ -247,7 +247,7 @@ document.addEventListener("click",e=>{
  else if(b.dataset.go){const d=$("d"+b.dataset.go);d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})}
  else if(b.dataset.d){st.dia=b.dataset.d;st.h=null;renderCli();$("hours").scrollIntoView({behavior:"smooth",block:"center"});toast("Agora toque no horário")}
  else if(b.dataset.h){st.h=b.dataset.h;renderCli();$("d3").open=false;$("d4").open=true;$("d4").scrollIntoView({behavior:"smooth",block:"start"})}
- else if(b.id==="copia"){try{navigator.clipboard.writeText("42465448000120").then(()=>toast("Chave Pix copiada"),()=>toast("Copie a chave: 42.465.448/0001-20"))}catch(_){toast("Copie a chave: 42.465.448/0001-20")}}
+ else if(b.id==="copia"){try{navigator.clipboard.writeText("21999941259").then(()=>toast("Chave Pix copiada"),()=>toast("Copie a chave: 21 99994-1259"))}catch(_){toast("Copie a chave: 21 99994-1259")}}
  else if(b.id==="confirma"){const nome=$("nome").value.trim(),zap=$("zap").value.trim();
   if(!nome){toast("Preencha seu nome");$("nome").focus();return}
   if(zap.replace(/\D/g,"").length<10){toast("Confira o WhatsApp com DDD");$("zap").focus();return}
@@ -259,7 +259,7 @@ document.addEventListener("click",e=>{
   $("resumo").innerHTML=pgv==="link"
    ?`<p><b>Horário reservado!</b> O link de pagamento por cartão chega no seu WhatsApp ${esc(zap)} em instantes.</p><div class="wa">${msgConf(nome,s,t,st.dia,st.h)}</div>`
    :`<p><b>Pedido feito! Para garantir o horário, faça o Pix:</b></p>
-   <div class="row"><span>1. Copie a chave Pix (CNPJ)</span></div><div class="pix">42.465.448/0001-20</div><button class="btn sm ghost" id="copia" style="color:#fff">Copiar chave Pix</button>
+   <div class="row"><span>1. Copie a chave Pix (celular)</span></div><div class="pix">21 99994-1259</div><button class="btn sm ghost" id="copia" style="color:#fff">Copiar chave Pix</button>
    <div class="row" style="margin-top:10px"><span>2. No app do seu banco, pague</span><b class="price">${brl(val)}</b></div>
    <div class="row"><span>3. Envie o comprovante</span></div>
    <a class="btn" style="width:100%;margin-top:6px" href="${wa}">Enviar comprovante no WhatsApp</a>
@@ -286,7 +286,7 @@ document.addEventListener("click",e=>{
 $("pg").addEventListener("change",rResumo);
 $("goAg").addEventListener("click",e=>{e.preventDefault();$("d1").open=true;$("d1").scrollIntoView({behavior:"smooth"})});
 
-const msgConf=(nome,s,t,dia,h)=>esc(`Olá, ${nome}! 🌸\nSeu horário na Moraes Massagens e Estética está confirmado.\n\n💆 ${s.n}\n👩 ${t.n}\n📅 ${dLabel(new Date(dia+"T12:00"))} às ${h}\n📍 Av. Evandro Lins e Silva, 840\n\nVocê recebe um lembrete 1 dia antes e 1 hora antes. Se ainda não pagou, a chave Pix (CNPJ) é 42.465.448/0001-20.\nPara remarcar, é só responder esta mensagem ou ligar para (21) 99990-6594.`);
+const msgConf=(nome,s,t,dia,h)=>esc(`Olá, ${nome}! 🌸\nSeu horário na Moraes Massagens e Estética está confirmado.\n\n💆 ${s.n}\n👩 ${t.n}\n📅 ${dLabel(new Date(dia+"T12:00"))} às ${h}\n📍 Av. Evandro Lins e Silva, 840\n\nVocê recebe um lembrete 1 dia antes e 1 hora antes. Se ainda não pagou, a chave Pix (celular) é 21 99994-1259.\nPara remarcar, é só responder esta mensagem ou ligar para (21) 99990-6594.`);
 
 $("planos").innerHTML=planos.map((p,i)=>`<div class="opt"><b>${esc(p.n)}</b><span>${esc(p.d)}</span><br><span class="price">${brl(p.v)}/mês</span><div class="acts"><button class="btn sm" data-plano="${i}">Assinar</button></div></div>`).join("");
 
