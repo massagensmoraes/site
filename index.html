@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moraes Massagens e Estética</title>
 <meta name="description" content="Massagens terapêuticas e depilação no Rio de Janeiro. Agende online com a profissional, o dia e o horário que preferir.">
-<meta property="og:title" content="Moraes Massagens e Estética"><meta property="og:image" content="logo.png">
+<meta property="og:title" content="Moraes Massagens e Estética"><meta property="og:description" content="Massagens terapêuticas e depilação no Rio de Janeiro. Agende online e pague pelo Pix."><meta property="og:image" content="https://massagensmoraes.com.br/terapeuta1.jpg"><meta property="og:url" content="https://massagensmoraes.com.br/"><meta property="og:type" content="website"><link rel="canonical" href="https://massagensmoraes.com.br/">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Jost:wght@400;500;600&family=Kalam:wght@400&display=swap" rel="stylesheet">
@@ -34,20 +34,40 @@ main{max-width:1100px;margin:0 auto;padding:20px max(4vw,14px) 60px}
 .hero h2{font-size:clamp(32px,5vw,48px);text-wrap:balance}.hero p{color:var(--mut);max-width:44ch}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pair img{aspect-ratio:4/5!important}
 .pair img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;display:block}
+.pair button{padding:0;border:3px solid var(--gold);border-radius:20px;background:none;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 10px 22px rgba(0,0,0,.28),0 2px 0 rgba(255,255,255,.08) inset;transition:transform .2s,box-shadow .2s}
+.pair button img{border-radius:16px}
+.pair button span{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.72);color:#fff;font:600 14px Jost,sans-serif;padding:4px 10px;border-radius:999px}
+.pair button:hover,.pair button:focus-visible{transform:translateY(-3px);box-shadow:0 16px 30px rgba(232,38,26,.35)}
+.btn.hl{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold),0 8px 18px rgba(232,38,26,.35)}
+nav a.on{outline:2px solid var(--gold);outline-offset:-2px}
+.wa-float{position:fixed;right:16px;bottom:18px;z-index:8;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.35);border:3px solid #fff}
+.wa-float svg{width:30px;height:30px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9;display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.modal.hide{display:none}
+.mbox{background:var(--card);color:var(--ink);border:2px solid var(--gold);border-radius:20px;max-width:440px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.mbox img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:18px 18px 0 0}
+.mbox .in{padding:16px}
+.mbox ul{margin:8px 0;padding-left:18px}
+.faq details{border-color:var(--line)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gal figure{margin:0;border:2px solid var(--gold);border-radius:14px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.gal figcaption{font-size:13px;padding:6px 8px;color:var(--mut)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--gold);color:#fff;font:600 16px Jost,sans-serif;cursor:pointer}
 a.btn{text-decoration:none}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn.sm{min-height:40px;padding:0 14px;font-size:14px}
 .btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-details{background:var(--card);border:1.5px solid var(--gold);border-radius:16px;margin:0 0 12px;overflow:hidden}
+details{background:var(--card);border:2px solid var(--gold);border-radius:16px;margin:0 0 14px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.18),0 1px 0 rgba(255,255,255,.06) inset}
 summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:17px;min-height:56px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"▼";color:var(--gold2);font-size:13px;transition:transform .2s}
 details[open] summary::after{transform:rotate(180deg)}
 .in{padding:0 18px 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.opt{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--card);cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
-.opt.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.opt{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--card);cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%;box-shadow:0 4px 12px rgba(0,0,0,.14);transition:transform .15s,box-shadow .15s,border-color .15s}
+.opt:hover:not(:disabled),.opt:focus-visible{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 10px 22px rgba(232,38,26,.32);transform:translateY(-2px)}
+.opt.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset,0 8px 18px rgba(232,38,26,.28)}
+#servs .opt,#ters .opt{border:2px solid var(--gold)}
 .opt b{display:block;font-size:16px}.opt span{color:var(--mut);font-size:14px}
 .price{white-space:nowrap;font-weight:600;color:var(--gold2)}
 .grp{grid-column:1/-1;font-size:18px;margin:8px 0 0;color:var(--gold2)}
@@ -104,7 +124,7 @@ input,select{width:100%;min-height:46px;border:1.5px solid var(--line);border-ra
       <div class="script">Moraes Massagens e estética</div>
       <h2 id="cTit">Seu momento de cuidado, com hora marcada</h2>
       <p id="cSub">Escolha a terapia, a profissional, o dia e o horário. Pague pelo Pix e chegue com tudo pago e o horário garantido.</p>
-      <div class="acts"><a class="btn" href="#agendar" id="goAg">Agendar agora</a><a class="btn ghost" id="cWa" href="https://wa.me/5521999906594">Falar no WhatsApp</a></div>
+      <div class="acts"><a class="btn hl" href="#agendar" id="goAg">Agendar agora</a><a class="btn ghost" id="cWa" href="https://wa.me/5521999906594">Falar no WhatsApp</a></div>
       <p class="note" id="cHero">Todos os dias, das 8h às 22h · Av. Evandro Lins e Silva, 840 · Rio de Janeiro · <a href="https://www.google.com/maps/search/?api=1&query=Avenida+Evandro+Lins+e+Silva+840+22631-470">ver no mapa</a><br>Telefone e WhatsApp: (21) 99990-6594</p>
     </div>
     <div class="pair" id="heroPics"></div>
@@ -122,9 +142,12 @@ input,select{width:100%;min-height:46px;border:1.5px solid var(--line);border-ra
     <div class="sum" id="resumo"></div>
   </div></details>
   <details id="d5"><summary>Clube Moraes (assinatura)</summary><div class="in">
-    <p>Plano mensal com 2 sessões, prioridade na agenda e aviso no WhatsApp quando abrirem horários novos.</p>
+    <p>Planos mensais com prioridade na agenda e aviso no WhatsApp quando abrirem horários novos.</p>
     <div class="grid" id="planos"></div>
   </div></details>
+  <section id="secGal" class="hide" style="margin:6px 0 14px"><h3 class="grp" style="margin-bottom:10px">Conheça o espaço</h3><div class="gal" id="gal"></div></section>
+  <details class="faq" id="secFaq"><summary>Perguntas frequentes</summary><div class="in" id="faq"></div></details>
+  <p class="note" id="cInsta"></p>
   <p class="note" id="cFoot">Moraes Massagens e estética · Av. Evandro Lins e Silva, 840 · CEP 22631-470 · Rio de Janeiro<br>Aberto todos os dias, das 8h às 22h · Telefone e WhatsApp (21) 99990-6594</p>
   
 </section>
@@ -170,6 +193,8 @@ input,select{width:100%;min-height:46px;border:1.5px solid var(--line);border-ra
 </section>
 </main>
 <div class="toast" id="toast"></div>
+<a class="wa-float" id="waFloat" href="https://wa.me/5521999906594" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5c2.1.9 3 1 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg></a>
+<div class="modal hide" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
 
 <script>
 {
@@ -203,7 +228,8 @@ const CFG={whatsapp:"5521999906594",whatsapp_exibicao:"(21) 99990-6594",pix_chav
 const q=t=>fetch(`${SB}/rest/v1/${t}`,{headers:{apikey:SK,Authorization:"Bearer "+SK}}).then(r=>{if(!r.ok)throw r.status;return r.json()});
 const hm=h=>{const[a,b]=h.split(":").map(Number);return a*60+b},mh=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
 function aplicarCfg(){const hr=`Todos os dias, das ${CFG.abre.replace(":00","h")} às ${CFG.fecha.replace(":00","h")}`,mapa="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(CFG.endereco+" "+CFG.cep);
- $("cTel").href=$("cWa").href="https://wa.me/"+CFG.whatsapp;$("cTel").textContent="WhatsApp "+CFG.whatsapp_exibicao;
+ $("cTel").href=$("cWa").href=$("waFloat").href="https://wa.me/"+CFG.whatsapp;
+ const ig=(CFG.instagram||"").replace(/^@/,"").trim();$("cInsta").innerHTML=ig?`Siga no Instagram: <a href="https://instagram.com/${esc(encodeURIComponent(ig))}">@${esc(ig)}</a>`:"";$("cTel").textContent="WhatsApp "+CFG.whatsapp_exibicao;
  if(CFG.titulo)$("cTit").textContent=CFG.titulo;if(CFG.subtitulo)$("cSub").textContent=CFG.subtitulo;
  $("cHero").innerHTML=`${esc(hr)} · ${esc(CFG.endereco)} · ${esc(CFG.cidade)} · <a href="${esc(mapa)}">ver no mapa</a><br>Telefone e WhatsApp: ${esc(CFG.whatsapp_exibicao)}`;
  $("cFoot").innerHTML=`Moraes Massagens e estética · ${esc(CFG.endereco)} · CEP ${esc(CFG.cep)} · ${esc(CFG.cidade)}<br>${esc(hr)} · Telefone e WhatsApp ${esc(CFG.whatsapp_exibicao)}`}
@@ -213,11 +239,13 @@ async function carregar(){try{
  servs.length=0;sv.forEach(x=>servs.push({id:x.id,n:x.nome,d:x.descricao,min:x.duracao_min,v:+x.preco}));
  regs.length=0;rg.forEach(x=>regs.push([x.nome,+x.preco]));
  if(regs.length)servs.push({id:"dep",n:"Depilação",d:"Na cera ou na máquina, por região. Escolha uma ou mais.",min:0,v:Math.min(...regs.map(r=>r[1])),dep:1});
- ters.length=0;pr.forEach(x=>ters.push({id:x.id,n:x.nome,foto:x.foto_url,esp:[...x.servicos,...(x.faz_depilacao?["dep"]:[])],status:"ok"}));
+ ters.length=0;pr.forEach(x=>ters.push({id:x.id,n:x.nome,foto:x.foto_url,tel:x.telefone||"",bio:x.bio||"",esp:[...x.servicos,...(x.faz_depilacao?["dep"]:[])],status:"ok"}));
  planos.length=0;pl.forEach(x=>planos.push({n:x.nome,d:x.descricao,v:+x.preco}));
  horas.length=0;for(let m=hm(CFG.abre);m+60<=hm(CFG.fecha);m+=(+CFG.intervalo_min||90))horas.push(mh(m));
  $("planos").innerHTML=planos.map((p,i)=>`<div class="opt"><b>${esc(p.n)}</b><span>${esc(p.d)}</span><br><span class="price">${brl(p.v)}/mês</span><div class="acts"><button class="btn sm" data-plano="${i}">Assinar</button></div></div>`).join("");
  aplicarCfg();st.s=null;st.t=null;st.h=null;renderCli();
+ q("faq?select=*&ativo=eq.true&order=ordem").then(f=>{$("faq").innerHTML=f.map(x=>`<p><b>${esc(x.pergunta)}</b><br>${esc(x.resposta)}</p>`).join("");$("secFaq").classList.toggle("hide",!f.length)}).catch(()=>{});
+ q("galeria?select=*&ativo=eq.true&order=ordem").then(g=>{$("gal").innerHTML=g.map(x=>`<figure><img src="${esc(x.foto_url)}" alt="${esc(x.legenda)}" loading="lazy">${x.legenda?`<figcaption>${esc(x.legenda)}</figcaption>`:""}</figure>`).join("");$("secGal").classList.toggle("hide",!g.length)}).catch(()=>{});
 }catch(e){console.log("dados locais",e)}}
 const fila=[];
 const bloqueios=new Set();
@@ -233,7 +261,14 @@ function cur(){if(st.s!=="dep")return servs.find(x=>x.id===st.s);if(!st.reg.leng
  const v=st.reg.reduce((a,r)=>a+regs.find(x=>x[0]===r)[1],0);
  return {id:"dep",n:`Depilação na ${st.met}: ${st.reg.join(", ")}`,v,min:Math.max(30,st.reg.length*15)}}
 
-function heroPics(){$("heroPics").innerHTML=ters.filter(t=>t.status==="ok").map(t=>`<img src="${esc(t.foto)}" alt="${esc(t.n)}">`).join("")}
+function heroPics(){$("heroPics").innerHTML=ters.filter(t=>t.status==="ok").map(t=>`<button data-ver="${esc(t.id)}" aria-label="Ver ${esc(t.n)}"><img src="${esc(t.foto)}" alt="${esc(t.n)}"><span>${esc(t.n)}</span></button>`).join("")}
+function abrirTer(id){const t=ters.find(x=>x.id===id);if(!t)return;
+ const lista=t.esp.map(e=>servs.find(s=>s.id===e)).filter(Boolean);
+ const fone=(t.tel||"").replace(/\D/g,"");const zap="https://wa.me/"+(fone.length>=12?fone:fone.length>=10?"55"+fone:CFG.whatsapp)+"?text="+encodeURIComponent(`Olá, ${t.n}! Vi o site da Moraes e quero agendar um horário.`);
+ $("mbox").innerHTML=`<img src="${esc(t.foto)}" alt="${esc(t.n)}"><div class="in"><h2 style="font-size:26px">${esc(t.n)}</h2>${t.bio?`<p>${esc(t.bio)}</p>`:""}
+  <b>O que ela faz</b><ul>${lista.map(s=>`<li>${esc(s.n)}${s.dep?"":` · <span class="price">${brl(s.v)}</span>`}</li>`).join("")}</ul>
+  <div class="acts"><button class="btn" data-agcom="${esc(t.id)}" style="width:100%">Agendar com ${esc(t.n)} pelo site</button><a class="btn ghost" href="${esc(zap)}" style="width:100%">Chamar no WhatsApp</a><button class="btn ghost" data-fechar="1" style="width:100%">Fechar</button></div></div>`;
+ $("modal").classList.remove("hide")}
 function rServs(){const m=servs.filter(x=>!x.dep),d=servs.find(x=>x.dep);
  $("servs").innerHTML=`<h3 class="grp">Massagens</h3>`+m.map(s=>`<button class="opt ${st.s===s.id?"sel":""}" data-s="${s.id}"><b>${esc(s.n)}</b><span>${esc(s.d)}</span><br><span>${s.min} min · </span><span class="price">${brl(s.v)}</span></button>`).join("")+
  `<h3 class="grp">Depilação</h3><button class="opt ${st.s==="dep"?"sel":""}" data-s="dep"><b>${esc(d.n)}</b><span>${esc(d.d)}</span><br><span class="price">a partir de ${brl(40)}</span></button>`+
@@ -243,7 +278,7 @@ function rServs(){const m=servs.filter(x=>!x.dep),d=servs.find(x=>x.dep);
   <button class="btn" data-depok="1" style="width:100%;margin-top:8px" ${st.reg.length?"":"disabled"}>${st.reg.length?"Continuar":"Toque nas regiões que você quer"}</button></div>`:"");
  $("s1").textContent=cur()?cur().n:""}
 function rTers(){const l=ters.filter(t=>t.status==="ok"&&(!st.s||t.esp.includes(st.s)));
- $("ters").innerHTML=l.map(t=>`<button class="opt ter ${st.t===t.id?"sel":""}" data-t="${t.id}"><img src="${esc(t.foto)}" alt=""><div><b>${esc(t.n)}</b><span>${t.esp.map(e=>esc(servs.find(s=>s.id===e).n)).join(" · ")}</span></div></button>`).join("");
+ $("ters").innerHTML=l.map(t=>`<button class="opt ter ${st.t===t.id?"sel":""}" data-t="${t.id}"><img src="${esc(t.foto)}" alt=""><div><b>${esc(t.n)}</b><span>${t.esp.map(e=>servs.find(s=>s.id===e)).filter(Boolean).map(s=>esc(s.n)).join(" · ")}</span></div></button>`).join("");
  $("s2").textContent=st.t?ters.find(x=>x.id===st.t).n:""}
 const ocupado=(t,dia,h)=>bloqueios.has(t+"|"+dia+"|"+h)||ags.some(a=>a.t===t&&a.dia===dia&&a.h===h);
 function rDias(){$("days").innerHTML=dias.map(d=>`<button class="opt ${st.dia===dk(d)?"sel":""}" data-d="${dk(d)}"><b>${d.getDate()}</b><span>${d.toLocaleDateString("pt-BR",{weekday:"short"})}</span></button>`).join("");
@@ -259,11 +294,15 @@ function renderCli(){heroPics();rServs();rTers();rDias();rResumo()}
 
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
- if(b.dataset.met){st.met=b.dataset.met;renderCli()}
+ if(b.dataset.ver){abrirTer(b.dataset.ver);return}
+ else if(b.dataset.fechar){$("modal").classList.add("hide");return}
+ else if(b.dataset.agcom){$("modal").classList.add("hide");st.t=b.dataset.agcom;if(st.s&&!ters.find(t=>t.id===st.t).esp.includes(st.s))st.s=null;st.h=null;renderCli();
+  if(st.s){$("d1").open=false;$("d3").open=true;$("d3").scrollIntoView({behavior:"smooth",block:"start"})}else{$("d1").open=true;$("d1").scrollIntoView({behavior:"smooth",block:"start"});toast("Agora escolha a terapia")}return}
+ else if(b.dataset.met){st.met=b.dataset.met;renderCli()}
  else if(b.dataset.reg){const r=b.dataset.reg;st.reg=st.reg.includes(r)?st.reg.filter(x=>x!==r):[...st.reg,r];renderCli()}
- else if(b.dataset.depok){$("d1").open=false;$("d2").open=true;$("d2").scrollIntoView({behavior:"smooth",block:"start"})}
+ else if(b.dataset.depok){$("d1").open=false;const nx=st.t?"d3":"d2";$(nx).open=true;$(nx).scrollIntoView({behavior:"smooth",block:"start"})}
  else if(b.dataset.s==="dep"){st.s="dep";st.h=null;renderCli()}
- else if(b.dataset.s){st.s=b.dataset.s;st.reg=[];if(st.t&&!ters.find(t=>t.id===st.t).esp.includes(st.s))st.t=null;st.h=null;renderCli();$("d1").open=false;$("d2").open=true;$("d2").scrollIntoView({behavior:"smooth",block:"start"})}
+ else if(b.dataset.s){st.s=b.dataset.s;st.reg=[];if(st.t&&!ters.find(t=>t.id===st.t).esp.includes(st.s))st.t=null;st.h=null;renderCli();$("d1").open=false;const nx=st.t?"d3":"d2";$(nx).open=true;$(nx).scrollIntoView({behavior:"smooth",block:"start"})}
  else if(b.dataset.t){st.t=b.dataset.t;st.h=null;renderCli();$("d2").open=false;$("d3").open=true}
  else if(b.dataset.go){const d=$("d"+b.dataset.go);d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})}
  else if(b.dataset.d){st.dia=b.dataset.d;st.h=null;renderCli();$("hours").scrollIntoView({behavior:"smooth",block:"center"});toast("Agora toque no horário")}
@@ -273,6 +312,7 @@ document.addEventListener("click",e=>{
   if(!nome){toast("Preencha seu nome");$("nome").focus();return}
   if(zap.replace(/\D/g,"").length<10){toast("Confira o WhatsApp com DDD");$("zap").focus();return}
   const s=cur(),t=ters.find(x=>x.id===st.t);
+  fetch(`${SB}/rest/v1/pedidos`,{method:"POST",headers:{apikey:SK,Authorization:"Bearer "+SK,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({nome,whatsapp:zap.replace(/\D/g,""),servico:s.n,profissional:t.n,dia:st.dia,hora:st.h,valor:s.v})}).catch(()=>{});
   ags.unshift({t:t.id,s:s.id,sn:s.n,dia:st.dia,h:st.h,nome,zap,pago:$("pg").value==="sinal"?"Sinal pago":$("pg").value==="link"?"Link enviado":"Pago"});
   const pgv=$("pg").value,val=pgv==="sinal"?s.v*.3:s.v;
   const txt=`Olá! Sou ${nome}. Agendei ${s.n} com ${t.n} em ${dLabel(new Date(st.dia+"T12:00"))} às ${st.h}. Segue o comprovante do Pix de ${brl(val)}.`;
@@ -305,6 +345,8 @@ document.addEventListener("click",e=>{
  else if(b.id==="bloq"){bloqueios.add($("quem").value+"|"+$("bDia").value+"|"+$("bHora").value);renderAll();toast("Horário bloqueado na agenda")}
 });
 $("pg").addEventListener("change",rResumo);
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")$("modal").classList.add("hide")});
+addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").classList.add("hide")});
 $("goAg").addEventListener("click",e=>{e.preventDefault();$("d1").open=true;$("d1").scrollIntoView({behavior:"smooth"})});
 
 const msgConf=(nome,s,t,dia,h)=>esc(`Olá, ${nome}! 🌸\nSeu horário na Moraes Massagens e Estética está confirmado.\n\n💆 ${s.n}\n👩 ${t.n}\n📅 ${dLabel(new Date(dia+"T12:00"))} às ${h}\n📍 ${CFG.endereco}\n\nVocê recebe um lembrete 1 dia antes e 1 hora antes. Se ainda não pagou, a chave Pix (${CFG.pix_tipo}) é ${CFG.pix_chave}.\nPara remarcar, é só responder esta mensagem ou ligar para ${CFG.whatsapp_exibicao}.`);
@@ -318,7 +360,7 @@ $("bHora").innerHTML=horas.map(h=>`<option>${h}</option>`).join("");
 $("quem").addEventListener("change",renderTer);
 $("nova").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
  fila.push({t:$("quem").value,url:URL.createObjectURL(f)});e.target.value="";renderAll();toast("Foto enviada. Aguardando aprovação da administração")});
-function renderTer(){const t=ters.find(x=>x.id===$("quem").value);const pend=fila.find(f=>f.t===t.id);
+function renderTer(){const t=ters.find(x=>x.id===$("quem").value);if(!t)return;const pend=fila.find(f=>f.t===t.id);
  $("minhaFoto").innerHTML=`<img src="${esc(t.foto)}" alt=""><div><b>${esc(t.n)}</b><br>${pend?'<span class="tag wait">Nova foto aguardando aprovação</span>':'<span class="tag ok">Foto aprovada e no ar</span>'}</div>`;
  const m=ags.filter(a=>a.t===t.id&&(a.dia===dk(dias[0])||a.dia===dk(dias[1])));
  const b=[...bloqueios].filter(x=>x.startsWith(t.id+"|"));
@@ -326,7 +368,8 @@ function renderTer(){const t=ters.find(x=>x.id===$("quem").value);const pend=fil
   b.map(x=>{const[,d,h]=x.split("|");return `<div class="opt"><b>${dLabel(new Date(d+"T12:00"))} · ${h}</b><span>Horário bloqueado</span></div>`}).join("")}
 
 // admin
-function renderAdm(){$("nFotos").textContent=fila.length;
+function renderAdm(){try{renderAdm2()}catch(e){}}
+function renderAdm2(){$("nFotos").textContent=fila.length;
  $("fila").innerHTML=fila.length?fila.map((f,i)=>`<div class="item"><img src="${esc(f.url)}" alt=""><div><b>${esc(ters.find(t=>t.id===f.t).n)}</b><div class="note">Confira se segue a regra: uniforme, ambiente da clínica, sem pose sensual.</div><div class="acts"><button class="btn sm" data-ap="${i}">Aprovar</button><button class="btn sm ghost" data-rec="${i}">Recusar</button></div></div></div>`).join(""):`<p class="note">Nenhuma foto pendente. Quando uma terapeuta enviar foto nova, ela aparece aqui.</p>`;
  $("ags").innerHTML=ags.map(a=>`<div class="opt"><b>${dLabel(new Date(a.dia+"T12:00"))} · ${a.h} · ${esc(ters.find(t=>t.id===a.t).n)}</b><span>${esc(a.sn||servs.find(s=>s.id===a.s).n)} · ${esc(a.nome)} · ${esc(a.zap)}</span> <span class="tag ${a.pago==="Link enviado"?"wait":"ok"}">${esc(a.pago)}</span></div>`).join("");
  $("nProfs").textContent=ters.length;

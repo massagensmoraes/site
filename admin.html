@@ -45,6 +45,9 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid v
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140px);background:#000;color:#fff;padding:12px 18px;border-radius:12px;transition:transform .3s;z-index:9;max-width:92vw}
 .toast.on{transform:translateX(-50%) translateY(0)}
 .hide{display:none!important}
+.gimg{width:120px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.gimg img{width:120px;height:120px;object-fit:cover;display:block}.gimg .acts{margin:6px;gap:4px}
+.st{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:#fbead7;color:#8a4a12}.st.pago{background:#dff1e6;color:#1f6a41}.st.atendido{background:#e3ecfb;color:#1d4a8a}.st.cancelado{background:#eee;color:#666}
+.man{white-space:pre-line}
 .small{font-size:13px;color:var(--mut)}
 @media(max-width:560px){.row2{grid-template-columns:1fr}}
 </style>
@@ -79,7 +82,13 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid v
   <section id="vPainel" class="hide">
     <p class="help">Tudo o que você salvar aqui aparece no site na hora. Toque em cada bloco para abrir.</p>
 
-    <details open><summary>Profissionais</summary><div class="in">
+    <details open><summary>Pedidos do site <span id="nPed" class="small"></span></summary><div class="in">
+      <p class="help">Cada agendamento feito no site aparece aqui. Confira o Pix no extrato do banco e marque como pago.</p>
+      <div class="acts" style="margin:0 0 10px"><select id="fPed" style="max-width:240px"><option value="aguardando pagamento">Aguardando pagamento</option><option value="pago">Pagos</option><option value="atendido">Atendidos</option><option value="cancelado">Cancelados</option><option value="">Todos</option></select></div>
+      <div id="lPed"></div>
+    </div></details>
+
+    <details><summary>Profissionais</summary><div class="in">
       <p class="help">Troque fotos, nomes e serviços. Use fotos profissionais, de uniforme, no ambiente do espaço, e só de quem assinou o termo de imagem.</p>
       <div id="lProf"></div>
       <div class="acts"><button class="btn" id="addProf">+ Adicionar profissional</button></div>
@@ -100,6 +109,17 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid v
       <div class="acts"><button class="btn" id="addPlan">+ Adicionar plano</button></div>
     </div></details>
 
+    <details><summary>Fotos do espaço (galeria)</summary><div class="in">
+      <p class="help">Fotos do ambiente: salas, maca, recepção. Aparecem no site em "Conheça o espaço".</p>
+      <div id="lGal" class="chips" style="gap:10px"></div>
+      <div class="acts"><label class="btn">+ Adicionar foto<input type="file" accept="image/*" class="hide" id="addGal"></label></div>
+    </div></details>
+
+    <details><summary>Perguntas frequentes</summary><div class="in">
+      <div id="lFaq"></div>
+      <div class="acts"><button class="btn" id="addFaq">+ Adicionar pergunta</button></div>
+    </div></details>
+
     <details><summary>Informações do espaço</summary><div class="in" id="fCfg">
       <label for="c_titulo">Título do site</label><input id="c_titulo">
       <label for="c_subtitulo">Texto abaixo do título</label><textarea id="c_subtitulo"></textarea>
@@ -107,11 +127,17 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid v
       <div><label for="c_whatsapp_exibicao">WhatsApp como aparece no site</label><input id="c_whatsapp_exibicao"></div></div>
       <div class="row2"><div><label for="c_pix_chave">Chave Pix</label><input id="c_pix_chave"></div>
       <div><label for="c_pix_tipo">Tipo da chave</label><select id="c_pix_tipo"><option>CNPJ</option><option>CPF</option><option>celular</option><option>e-mail</option><option>aleatória</option></select></div></div>
+      <label for="c_instagram">Instagram do espaço (ex.: @moraesmassagens)</label><input id="c_instagram">
       <label for="c_endereco">Endereço</label><input id="c_endereco">
       <div class="row2"><div><label for="c_cep">CEP</label><input id="c_cep"></div><div><label for="c_cidade">Cidade</label><input id="c_cidade"></div></div>
       <div class="row2"><div><label for="c_abre">Abre às</label><input id="c_abre" type="time"></div><div><label for="c_fecha">Fecha às</label><input id="c_fecha" type="time"></div></div>
       <label for="c_intervalo_min">Intervalo entre horários (minutos)</label><input id="c_intervalo_min" type="number" min="15" step="15">
       <div class="acts"><button class="btn" id="salvarCfg">Salvar informações</button></div>
+    </div></details>
+    <details><summary>📘 Manual interno (só você vê)</summary><div class="in">
+      <p class="help">Passo a passo dos procedimentos do painel e do espaço. Você pode editar e criar novos tópicos.</p>
+      <div id="lMan"></div>
+      <div class="acts"><button class="btn" id="addMan">+ Novo tópico</button></div>
     </div></details>
     <p class="small">Dúvida ou problema técnico? Fale com o suporte do site.</p>
   </section>
@@ -151,13 +177,41 @@ $("salvarSenha").onclick=async()=>{const a=$("nSenha").value,b=$("nSenha2").valu
   modoSenha=false;history.replaceState(null,"",location.pathname);toast("Senha salva!");iniciar()};
 $("sair").onclick=async()=>{await db.auth.signOut();location.reload()};
 
-async function carregarTudo(){await Promise.all([carregarServ(),carregarCfg()]);carregarProf();carregarReg();carregarPlan()}
+async function carregarTudo(){await Promise.all([carregarServ(),carregarCfg()]);carregarPed();carregarProf();carregarReg();carregarPlan();carregarGal();carregarFaq();carregarMan()}
+const brl=v=>Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+// ---------- PEDIDOS ----------
+async function carregarPed(){let qy=db.from("pedidos").select("*").order("dia",{ascending:true}).order("hora").limit(100);const f=$("fPed").value;if(f)qy=qy.eq("status",f);
+  const {data}=await qy;const {count}=await db.from("pedidos").select("id",{count:"exact",head:true}).eq("status","aguardando pagamento");
+  $("nPed").textContent=count?`(${count} aguardando)`:"";
+  $("lPed").innerHTML=(data||[]).map(p=>{const zap="https://wa.me/"+(p.whatsapp.length>=12?p.whatsapp:"55"+p.whatsapp);const dia=new Date(p.dia+"T12:00").toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit"});
+   return `<div class="item" data-id="${p.id}"><b>${esc(dia)} às ${esc(p.hora)}</b> · <span class="st ${esc(p.status.split(" ")[0])}">${esc(p.status)}</span><br>${esc(p.servico)} com ${esc(p.profissional)} · <b>${esc(brl(p.valor))}</b><br><span class="small">${esc(p.nome)} · ${esc(p.whatsapp)}</span>
+   <div class="acts"><button class="btn sm" data-ped="pago">Marcar como pago</button><button class="btn ghost sm" data-ped="atendido">Atendido</button><button class="btn ghost sm" data-ped="cancelado">Cancelar</button><a class="btn ghost sm" href="${esc(zap)}" target="_blank">WhatsApp</a></div></div>`}).join("")||`<p class="help">Nenhum pedido aqui.</p>`}
+$("fPed").onchange=carregarPed;
+// ---------- GALERIA ----------
+async function carregarGal(){const {data}=await db.from("galeria").select("*").order("ordem");
+  $("lGal").innerHTML=(data||[]).map(g=>`<div class="gimg" data-id="${g.id}"><img src="${esc(g.foto_url)}" alt=""><div class="acts"><button class="btn ghost sm" data-del="galeria">Remover</button></div></div>`).join("")||`<p class="help">Nenhuma foto ainda.</p>`}
+$("addGal").onchange=async e=>{const f=e.target.files[0];if(!f)return;toast("Enviando foto...");
+  try{const url=await enviarFoto(f);const {error}=await db.from("galeria").insert({foto_url:url,ordem:99});if(error)throw error;e.target.value="";carregarGal();toast("Foto adicionada ao site")}catch(err){toast("Não deu para enviar a foto")}};
+// ---------- FAQ ----------
+async function carregarFaq(){const {data}=await db.from("faq").select("*").order("ordem");
+  $("lFaq").innerHTML=(data||[]).map(r=>`<div class="item ${r.ativo?"":"off"}" data-id="${r.id}"><label>Pergunta</label><input data-f="pergunta" value="${esc(r.pergunta)}"><label>Resposta</label><textarea data-f="resposta">${esc(r.resposta)}</textarea>
+   <label class="sw"><input type="checkbox" data-f="ativo" ${r.ativo?"checked":""}>Aparece no site</label><div class="acts"><button class="btn sm" data-save="faq">Salvar</button><button class="btn ghost sm" data-del="faq">Remover</button></div></div>`).join("")}
+$("addFaq").onclick=async()=>{await db.from("faq").insert({pergunta:"Nova pergunta",resposta:"",ordem:99});carregarFaq()};
+// ---------- MANUAL ----------
+async function carregarMan(){const {data}=await db.from("manual").select("*").order("ordem");
+  $("lMan").innerHTML=(data||[]).map(m=>`<details class="item" data-id="${m.id}" style="border-color:var(--line)"><summary style="font-size:15px;min-height:44px;padding:8px 4px">${esc(m.titulo)}</summary>
+   <div class="man" style="padding:4px">${esc(m.conteudo.replace(/\\n/g,"\n"))}</div>
+   <label>Título</label><input data-f="titulo" value="${esc(m.titulo)}"><label>Texto</label><textarea data-f="conteudo" style="min-height:140px">${esc(m.conteudo.replace(/\\n/g,"\n"))}</textarea>
+   <div class="acts"><button class="btn sm" data-save="manual">Salvar</button><button class="btn ghost sm" data-del="manual">Remover</button></div></details>`).join("")}
+$("addMan").onclick=async()=>{await db.from("manual").insert({titulo:"Novo procedimento",conteudo:"",ordem:99});carregarMan()};
 
 // ---------- PROFISSIONAIS ----------
 async function carregarProf(){const {data}=await db.from("profissionais").select("*").order("ordem");
   $("lProf").innerHTML=(data||[]).map(p=>`<div class="item ${p.ativa?"":"off"}" data-id="${esc(p.id)}"><div class="prof">
    <div><img src="${esc(fotoUrl(p.foto_url))}" alt=""><label class="btn ghost sm" style="margin-top:6px;width:96px">Trocar foto<input type="file" accept="image/*" class="hide" data-foto></label></div>
    <div><label>Nome no site</label><input data-f="nome" value="${esc(p.nome)}">
+   <label>WhatsApp dela (para a cliente chamar direto)</label><input data-f="telefone" inputmode="tel" placeholder="(21) 9 0000-0000" value="${esc(p.telefone||"")}">
+   <label>Frase curta sobre ela</label><input data-f="bio" maxlength="140" placeholder="Ex.: especialista em pedras quentes e relaxante" value="${esc(p.bio||"")}">
    <label>Serviços que ela faz</label><div class="chips">${SERV.map(s=>`<label class="chip"><input type="checkbox" data-sv="${esc(s.id)}" ${p.servicos.includes(s.id)?"checked":""}>${esc(s.nome)}</label>`).join("")}
    <label class="chip"><input type="checkbox" data-f="faz_depilacao" ${p.faz_depilacao?"checked":""}>Depilação</label></div>
    <label class="sw"><input type="checkbox" data-f="ativa" ${p.ativa?"checked":""}>Aparece no site</label>
@@ -209,7 +263,7 @@ async function carregarPlan(){const {data}=await db.from("planos").select("*").o
 $("addPlan").onclick=async()=>{await db.from("planos").insert({nome:"Novo plano",preco:0,ativo:false,ordem:99});carregarPlan()};
 
 // ---------- CONFIG ----------
-const CAMPOS=["titulo","subtitulo","whatsapp","whatsapp_exibicao","pix_chave","pix_tipo","endereco","cep","cidade","abre","fecha","intervalo_min"];
+const CAMPOS=["titulo","subtitulo","whatsapp","whatsapp_exibicao","pix_chave","pix_tipo","instagram","endereco","cep","cidade","abre","fecha","intervalo_min"];
 async function carregarCfg(){const {data}=await db.from("config").select("*").eq("id",1).single();if(data)CAMPOS.forEach(k=>$("c_"+k).value=data[k]??"")}
 $("salvarCfg").onclick=async()=>{const v={};CAMPOS.forEach(k=>v[k]=$("c_"+k).value.trim());v.whatsapp=v.whatsapp.replace(/\D/g,"");v.intervalo_min=+v.intervalo_min||90;
   if(v.whatsapp.length<12){toast("WhatsApp: use 55 + DDD + número");return}
@@ -218,6 +272,8 @@ $("salvarCfg").onclick=async()=>{const v={};CAMPOS.forEach(k=>v[k]=$("c_"+k).val
 // ---------- SALVAR / REMOVER genérico ----------
 document.addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.ped){const it=b.closest("[data-id]");const {error}=await db.from("pedidos").update({status:b.dataset.ped}).eq("id",it.dataset.id);
+    toast(error?"Erro ao atualizar":"Pedido atualizado");carregarPed();return}
   if(b.dataset.save){const it=b.closest("[data-id]"),id=it.dataset.id,v={};
     it.querySelectorAll("[data-f]").forEach(f=>{v[f.dataset.f]=f.type==="checkbox"?f.checked:(f.type==="number"?+f.value:f.value.trim())});
     let tab=b.dataset.save;if(tab==="prof"){tab="profissionais";v.servicos=[...it.querySelectorAll("[data-sv]:checked")].map(x=>x.dataset.sv)}
